@@ -164,8 +164,10 @@ export function Hero() {
             <img
               className="hero-portrait"
               src={profileImg}
-              alt="Sem Bunly"
+              alt="Portrait of Sem Bunly, Backend Developer"
               draggable="false"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
 

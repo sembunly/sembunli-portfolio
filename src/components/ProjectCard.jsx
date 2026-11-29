@@ -42,6 +42,8 @@ export function ProjectCard({
         <img
           src={img}
           alt={imgAlt}
+          loading="lazy"
+          decoding="async"
           style={{
             width: "100%",
             height: "100%",

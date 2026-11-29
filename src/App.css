@@ -3,7 +3,9 @@
 }
 
 .portfolio-entry--loading {
-  opacity: 0;
+  /* The splash is an overlay only. Keep page content renderable for crawlers
+     and assistive technology while the visual transition is playing. */
+  opacity: 1;
 }
 
 .portfolio-entry--revealed {

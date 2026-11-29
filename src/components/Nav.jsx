@@ -17,6 +17,7 @@ export function Nav({ scrollY }) {
     <>
       <nav
         className="nav-container"
+        aria-label="Primary navigation"
         style={{
           position: "fixed",
           top: isMobile ? 12 : 18,
@@ -125,7 +126,11 @@ export function Nav({ scrollY }) {
         {/* Mobile Button */}
         {isMobile && (
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             style={{
               width: 46,
               height: 46,
@@ -181,6 +186,8 @@ export function Nav({ scrollY }) {
       {/* Mobile Menu */}
       {isMobile && (
         <div
+          id="mobile-navigation"
+          aria-hidden={!menuOpen}
           style={{
             position: "fixed",
             top: 0,

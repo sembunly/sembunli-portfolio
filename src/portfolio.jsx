@@ -20,21 +20,23 @@ export default function Portfolio() {
   return (
     <>
       <Nav scrollY={scrollY} />
-      <Hero />
-      <Marquee />
-      <About />
-      <Divider />
-      <Skills />
-      <Divider />
-      <University />
-      <Divider />
-      <ProjectDemos />
-      <Divider />
-      <Projects />
-      <Divider />
-      <GitHubActivity />
-      <Divider />
-      <Contact />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Divider />
+        <Skills />
+        <Divider />
+        <University />
+        <Divider />
+        <ProjectDemos />
+        <Divider />
+        <Projects />
+        <Divider />
+        <GitHubActivity />
+        <Divider />
+        <Contact />
+      </main>
       <Footer />
     </>
   );
