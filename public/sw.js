@@ -1,7 +1,7 @@
-const CACHE_NAME = "sembunly-portfolio-v3";
+const CACHE_NAME = "sembunly-portfolio-v4";
 const APP_SHELL = [
   "/",
-  "/manifest.json",
+  "/manifest.webmanifest",
   "/icons/icon-180.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   // Always request current HTML so a new Vercel deployment is discoverable.
-  // Versioned Vite assets remain safely cached by the strategy below.
+  // Versioned Next.js assets remain safely cached by the strategy below.
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)

@@ -11,8 +11,5 @@
       "destination": "https://bunli-it.site/:path*",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

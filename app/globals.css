@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #000;
+}
+
+.portfolio-entry--loading {
+  opacity: 1;
+}
+
+.portfolio-entry--revealed {
+  animation: portfolio-reveal 900ms ease-out both;
+}
+
+@keyframes portfolio-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-entry--revealed { animation: none; }
+}
