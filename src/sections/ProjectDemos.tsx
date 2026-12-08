@@ -9,7 +9,7 @@ export function ProjectDemos() {
     <section
       id="project-demos"
       className="section-padding project-demos-section"
-      style={{ padding: "0 56px 140px" }}
+      style={{ display: "none", padding: "0 56px 140px" }}
     >
       <Reveal>
         <SectionLabel>Selected work</SectionLabel>
