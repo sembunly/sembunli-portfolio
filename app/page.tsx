@@ -1,14 +1,19 @@
 import { Portfolio } from "@/src/Portfolio";
 import { PortfolioEntry } from "@/src/components/PortfolioEntry";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/src/config/site";
+
+const personId = new URL("#sem-bunly", SITE_URL).href;
+const websiteId = new URL("#website", SITE_URL).href;
+const profilePageId = new URL("#profile", SITE_URL).href;
 
 const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://bunli-it.site/#sem-bunly",
+  "@id": personId,
   name: "Sem Bunly",
   alternateName: ["Sembunly", "Sembunly Developer"],
-  url: "https://bunli-it.site/",
-  image: "https://bunli-it.site/man1.png",
+  url: SITE_URL,
+  image: new URL("man1.png", SITE_URL).href,
+  mainEntityOfPage: { "@id": profilePageId },
   jobTitle: "Backend Developer",
   description: "Backend Developer and Software Engineering student based in Phnom Penh, Cambodia.",
   email: "mailto:sembunly2005@gmail.com",
@@ -41,12 +46,39 @@ const personJsonLd = {
   ],
 };
 
+const portfolioJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personJsonLd,
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: SITE_URL,
+      name: "Sembunly",
+      alternateName: ["Sem Bunly", "Sembunly Developer", "Sembunly Portfolio"],
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": profilePageId,
+      url: SITE_URL,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioJsonLd).replace(/</g, "\\u003c") }}
       />
       <PortfolioEntry>
         <Portfolio />

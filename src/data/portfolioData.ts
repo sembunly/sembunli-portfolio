@@ -122,7 +122,7 @@ export const projectDemos: readonly ProjectCardData[] = [
     color: COLORS.accent,
     img: solarProjectImg,
     imgAlt: "Solar energy project website preview",
-    link: "https://solar.bunli-it.site/",
+    link: "https://solar.sembunly.site/",
   },
   {
     num: "02",
@@ -142,7 +142,7 @@ export const projectDemos: readonly ProjectCardData[] = [
     color: COLORS.accent,
     img: novaNewsImg,
     imgAlt: "Novanews project preview",
-    link: "https://news.bunli-it.site/",
+    link: "https://news.sembunly.site/",
   },
 ];
 

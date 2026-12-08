@@ -115,7 +115,7 @@ export function Hero() {
             </a>
             {/* <a
               className="hero-action hero-action-secondary"
-              href="https://docs.bunli-it.site/"
+              href="https://docs.sembunly.site/"
               target="_blank"
               rel="noopener noreferrer"
               style={{

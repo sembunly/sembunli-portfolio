@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/src/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: "https://bunli-it.site/", changeFrequency: "monthly", priority: 1 },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
   ];
 }

@@ -24,3 +24,5 @@ npm run build
 - `/` — portfolio
 
 SEO metadata, structured data, the web app manifest, `robots.txt`, and the sitemap are generated through the App Router.
+
+Canonical production URL: `https://www.sembunly.site/`. See [SEO migration and deployment checks](seo/seo.md) for domain redirects, DNS requirements, and Google Search Console steps.

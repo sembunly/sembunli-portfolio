@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/src/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://bunli-it.site/sitemap.xml" };
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: new URL("sitemap.xml", SITE_URL).href,
+  };
 }

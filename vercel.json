@@ -1,15 +1,23 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.bunli-it.site"
-        }
-      ],
-      "destination": "https://bunli-it.site/:path*",
-      "permanent": true
+      "has": [{ "type": "host", "value": "bunli-it.site" }],
+      "destination": "https://www.sembunly.site/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.bunli-it.site" }],
+      "destination": "https://www.sembunly.site/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sembunly.site" }],
+      "destination": "https://www.sembunly.site/:path*",
+      "statusCode": 301
     }
   ]
 }

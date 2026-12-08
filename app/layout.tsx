@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/src/config/site";
 import "@/src/styles/tokens.css";
 import "@/src/styles/typography.css";
 import "@/src/styles/portfolio.css";
@@ -14,19 +15,16 @@ const nunito = localFont({
   weight: "200 1000",
 });
 
-const title = "Sembunly - Backend Developer";
-const description =
-  "Sembunly, Backend Developer in Phnom Penh. Explore PHP, MySQL, EMR and API experience, software projects, education, and technical skills.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bunli-it.site"),
-  title,
-  description,
-  authors: [{ name: "Sem Bunly" }],
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: "Sem Bunly", url: SITE_URL }],
   creator: "Sem Bunly",
   keywords: [
     "Sem Bunly",
     "Sembunly",
+    "Sembunly Developer",
     "Sem Bunly Developer",
     "Sem Bunly Software Developer",
     "Sem Bunly Backend Developer",
@@ -43,7 +41,7 @@ export const metadata: Metadata = {
     "UDAYA Technology Developer",
     "BELTEI International University",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/icons/icon-32.png", type: "image/png", sizes: "32x32" }],
@@ -56,16 +54,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "/",
+    url: SITE_URL,
     siteName: "Sembunly Portfolio",
-    title,
+    title: SITE_TITLE,
     description:
       "Sembunly is Sem Bunly's Backend Developer portfolio. Explore projects, skills, and GitHub activity.",
     images: [{ url: "/man1.png", alt: "Portrait of Sem Bunly, Backend Developer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: SITE_TITLE,
     description: "Sembunly is Sem Bunly's Backend Developer portfolio, with projects, technical skills, and GitHub activity.",
     images: ["/man1.png"],
   },
