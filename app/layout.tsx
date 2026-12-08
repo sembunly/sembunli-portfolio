@@ -14,9 +14,9 @@ const nunito = localFont({
   weight: "200 1000",
 });
 
-const title = "Sembunly (Sem Bunly) | Backend Developer & Software Engineering Student";
+const title = "Sembunly - Backend Developer";
 const description =
-  "Sembunly (Sem Bunly), Backend Developer in Phnom Penh. Explore PHP, MySQL, EMR and API experience, software projects, education, and technical skills.";
+  "Sembunly, Backend Developer in Phnom Penh. Explore PHP, MySQL, EMR and API experience, software projects, education, and technical skills.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bunli-it.site"),
@@ -25,17 +25,28 @@ export const metadata: Metadata = {
   authors: [{ name: "Sem Bunly" }],
   creator: "Sem Bunly",
   keywords: [
-    "Sembunly",
-    "Sembunly Developer",
     "Sem Bunly",
-    "Sem Bunly developer",
+    "Sembunly",
+    "Sem Bunly Developer",
+    "Sem Bunly Software Developer",
+    "Sem Bunly Backend Developer",
+    "Bunli IT",
+    "Sem Bunly Portfolio",
+    "Software Developer Cambodia",
+    "Backend Developer Cambodia",
     "Backend Developer Phnom Penh",
     "Software Engineering Student Cambodia",
+    "PHP Developer Cambodia",
+    "Java Spring Boot Developer",
+    "Flutter Developer Cambodia",
+    "EMR System Developer",
+    "UDAYA Technology Developer",
+    "BELTEI International University",
   ],
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/icons/icon-32.png", type: "image/png", sizes: "32x32" }],
     apple: "/icons/icon-180.png",
   },
   appleWebApp: {

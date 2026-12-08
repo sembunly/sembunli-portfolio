@@ -1,11 +1,12 @@
-const CACHE_NAME = "sembunly-portfolio-v4";
+const CACHE_NAME = "sembunly-portfolio-v5";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
+  "/icons/icon-32.png",
   "/icons/icon-180.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/poster.jpg"
+  "/profile.jpg"
 ];
 
 self.addEventListener("install", (event) => {

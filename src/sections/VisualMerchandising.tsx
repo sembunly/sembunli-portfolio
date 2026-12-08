@@ -49,7 +49,7 @@ export function VisualMerchandising() {
     <section id="visual-merchandising" className="section-padding" aria-labelledby="merchandising-title">
       <SectionLabel>PEDRO · Retail displays</SectionLabel>
       <div className="merchandising-gallery-header">
-        <h2 id="merchandising-title" className="merchandising-title">Visual Merchandising</h2>
+        <h2 id="merchandising-title" className="merchandising-title">PEDRO - Visual Merchandising</h2>
         <div className="merchandising-gallery-controls">
           <button type="button" className="merchandising-control" aria-label="Scroll gallery left" aria-controls="merchandising-gallery" onClick={() => scrollGallery(-1)}><FiChevronLeft aria-hidden="true" /></button>
           <button type="button" className="merchandising-control" aria-label="Scroll gallery right" aria-controls="merchandising-gallery" onClick={() => scrollGallery(1)}><FiChevronRight aria-hidden="true" /></button>
@@ -70,6 +70,9 @@ export function VisualMerchandising() {
           </button>
         ))}
       </div>
+      <p className="merchandising-description">
+        Some pictures showcasing my work and hands-on experience in visual merchandising at PEDRO.
+      </p>
       <dialog
         ref={dialogRef}
         className="merchandising-lightbox"

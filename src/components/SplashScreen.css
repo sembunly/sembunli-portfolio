@@ -45,7 +45,7 @@
   display: grid;
   place-items: center;
   align-content: center;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto;
   gap: clamp(20px, 3vw, 36px);
   width: min(88vw, 980px);
   min-height: min(64vw, 460px);

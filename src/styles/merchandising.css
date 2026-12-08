@@ -3,6 +3,7 @@
 .merchandising-title { margin:0; color:var(--color-white); font-size:clamp(32px,5vw,64px); line-height:1.1; letter-spacing:-0.045em; }
 .merchandising-grid { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 56px)/5); gap:14px; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scrollbar-width:none; }
 .merchandising-grid::-webkit-scrollbar { display:none; }
+.merchandising-description { margin-top:16px; color:var(--color-muted); font-size:14px; line-height:1.8; }
 .merchandising-tile { position:relative; display:block; width:100%; aspect-ratio:4/5; scroll-snap-align:start; overflow:hidden; border:1px solid var(--color-border); border-radius:8px; background:var(--color-card); color:var(--color-white); font:inherit; text-align:left; cursor:zoom-in; }
 .merchandising-tile > img { object-fit:cover; transition:transform 0.3s ease; }
 .merchandising-tile:hover > img { transform:scale(1.04); }

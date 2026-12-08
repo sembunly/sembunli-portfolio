@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from 'react';
-import splashImage from '../assets/splash-screen.jpg';
 import './SplashScreen.css';
 
 const EXIT_DURATION = 850;
@@ -68,9 +66,6 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
       <div className="splash-screen__orb splash-screen__orb--one" aria-hidden="true" />
       <div className="splash-screen__orb splash-screen__orb--two" aria-hidden="true" />
       <div className={`splash-screen__content splash-screen__content--${stage}`}>
-        <div className="splash-screen__image-frame" aria-hidden="true">
-          <Image className="splash-screen__image" src={splashImage} alt="" sizes="164px" priority />
-        </div>
         <p className="splash-screen__wordmark" aria-label="Sem Bunly">
           {WORD.split('').map((letter, index) => (
             <span
