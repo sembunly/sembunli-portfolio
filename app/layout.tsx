@@ -14,9 +14,9 @@ const nunito = localFont({
   weight: "200 1000",
 });
 
-const title = "Sem Bunly | Backend Developer & Software Engineering Student";
+const title = "Sembunly (Sem Bunly) | Backend Developer & Software Engineering Student";
 const description =
-  "Sem Bunly is a Backend Developer and Software Engineering student in Phnom Penh, Cambodia. Explore projects, technical skills, GitHub activity, and contact details.";
+  "Sembunly is the portfolio of Sem Bunly, a Backend Developer and Software Engineering student in Phnom Penh, Cambodia. Explore projects, technical skills, GitHub activity, and contact details.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bunli-it.site"),
@@ -24,6 +24,14 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: "Sem Bunly" }],
   creator: "Sem Bunly",
+  keywords: [
+    "Sembunly",
+    "Sembunly Developer",
+    "Sem Bunly",
+    "Sem Bunly developer",
+    "Backend Developer Phnom Penh",
+    "Software Engineering Student Cambodia",
+  ],
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
   icons: {
@@ -38,16 +46,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Sem Bunly Portfolio",
+    siteName: "Sembunly Portfolio",
     title,
     description:
-      "Backend Developer and Software Engineering student in Phnom Penh, Cambodia. Explore Sem Bunly's projects, skills, and GitHub activity.",
+      "Sembunly is Sem Bunly's Backend Developer portfolio. Explore projects, skills, and GitHub activity.",
     images: [{ url: "/man1.png", alt: "Portrait of Sem Bunly, Backend Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: "Explore Sem Bunly's projects, technical skills, and GitHub activity.",
+    description: "Sembunly is Sem Bunly's Backend Developer portfolio, with projects, technical skills, and GitHub activity.",
     images: ["/man1.png"],
   },
   robots: {

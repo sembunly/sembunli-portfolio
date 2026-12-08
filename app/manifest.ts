@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Sembunly Portfolio",
     short_name: "Sembunly",
-    description: "Sem Bunly's portfolio web app.",
+    description: "Sembunly is Sem Bunly's Backend Developer portfolio.",
     start_url: "/",
     scope: "/",
     display: "standalone",

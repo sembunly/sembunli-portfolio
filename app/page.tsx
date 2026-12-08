@@ -6,6 +6,7 @@ const personJsonLd = {
   "@type": "Person",
   "@id": "https://bunli-it.site/#sem-bunly",
   name: "Sem Bunly",
+  alternateName: ["Sembunly", "Sembunly Developer"],
   url: "https://bunli-it.site/",
   image: "https://bunli-it.site/man1.png",
   jobTitle: "Backend Developer",
