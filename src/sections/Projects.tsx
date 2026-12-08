@@ -6,6 +6,7 @@ import { Reveal, ScrollText } from "../components/portfolio/Animations";
 import { SectionLabel } from "../components/portfolio/Primitives";
 import { useGitHubRepositories } from "../hooks/useGitHubRepositories";
 import type { GitHubRepository } from "../types/github";
+import { cvProjects } from "../data/cv";
 
 export function Projects() {
   const { repositories, status } = useGitHubRepositories();
@@ -14,17 +15,16 @@ export function Projects() {
     <section
       id="projects"
       className="section-padding"
-      style={{ padding: "0 56px 140px" }}
     >
       <Reveal>
-        <SectionLabel>GitHub · Recent work</SectionLabel>
+        <SectionLabel>Selected projects & GitHub</SectionLabel>
         <h2
           style={{
             fontFamily: TYPOGRAPHY.body,
             fontSize: "clamp(52px,7vw,100px)",
             lineHeight: 1,
             color: COLORS.white,
-            marginBottom: 60,
+            marginBottom: 32,
           }}
         >
           <span style={{ color: COLORS.accent }}>
@@ -33,6 +33,21 @@ export function Projects() {
         </h2>
       </Reveal>
 
+      <div className="github-repos-grid cv-projects">
+        {cvProjects.map((project) => (
+          <article className="github-repo-card" key={project.name}>
+            <h3>{project.name}</h3>
+            <p className="cv-project-stack">{project.stack}</p>
+            <p className="github-repo-description">{project.description}</p>
+            {"url" in project && (
+              <a className="github-repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                Source code <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <h3 style={{ marginBottom: 24 }}>Recent public repositories</h3>
       <div className="github-repos-grid" aria-busy={status === "loading"}>
         {status === "loading" &&
           Array.from({ length: 9 }, (_, index) => (

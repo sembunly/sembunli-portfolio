@@ -5,10 +5,10 @@ import { useIsMobile, useScrollDirection, useScrollY } from "../hooks/usePortfol
 import { NAV_COLORS as COLORS, TYPOGRAPHY } from "../theme/tokens";
 
 export function Nav() {
-  const sections = ["home", "about", "skills", "project-demos", "projects", "activity", "contact"];
+  const sections = ["home", "about", "experience", "education", "skills", "projects", "activity", "contact"];
   const desktopSections = sections.filter((section) => section !== "contact");
   const dir = useScrollDirection();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
   const scrollY = useScrollY();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,7 +86,7 @@ export function Nav() {
                   color: COLORS.white,
                   textDecoration: "none",
                   transition: "0.25s ease",
-                  padding: "11px 16px",
+                  padding: "11px 10px",
                   borderRadius: 999,
                 }}
                 onMouseEnter={(e) => {
@@ -196,17 +196,18 @@ export function Nav() {
             top: 0,
             right: menuOpen ? 0 : "-100%",
             width: "100%",
-            height: "100vh",
+            height: "100dvh",
             background: "rgba(5,8,22,0.98)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
             zIndex: 999,
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
+            justifyContent: "flex-start",
             alignItems: "center",
-            gap: 32,
-            paddingTop: 90,
+            gap: "clamp(12px, 3vh, 24px)",
+            padding: "100px 24px 32px",
+            overflowY: "auto",
             transition: "0.45s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >

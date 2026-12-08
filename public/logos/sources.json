@@ -1,0 +1,21 @@
+{
+  "udaya.png": {
+    "officialPage": "https://www.udaya-tech.com/",
+    "asset": "https://laravelws.udaya-tech.com/uploads/1/2024-11/45456b560e6e9202b20863c241ab3d36.png"
+  },
+  "pedro.webp": {
+    "officialPage": "https://www.pedroshoes.com/",
+    "asset": "https://www.pedroshoes.com/on/demandware.static/-/Library-Sites-Pedro/default/dw83a2b551/images/logo/pedro-logo-black.gif"
+  },
+  "beltei.webp": {
+    "officialPage": "https://belteigroup.com.kh/beltei_group_logos.html",
+    "asset": "https://belteigroup.com.kh/images/beltei_international_university_in_cambodia.png"
+  },
+  "udemy.svg": {
+    "officialPage": "https://about.udemy.com/",
+    "asset": "https://about.udemy.com/wp-content/themes/wp-about-v4/assets/images/udemy-logo.svg"
+  },
+  "hunSenSaang": {
+    "status": "No verified official logo found; HSS text placeholder, not an official mark."
+  }
+}

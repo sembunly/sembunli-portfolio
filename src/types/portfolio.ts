@@ -35,6 +35,5 @@ export interface ContactData {
   value: string;
   href: string;
   target?: "_blank";
-  icon?: string;
-  Icon?: IconType;
+  Icon: IconType;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 import { contacts } from "../data/portfolioData";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import { Reveal, ScrollText } from "../components/portfolio/Animations";
@@ -12,9 +13,6 @@ export function Contact() {
     <section
       id="contact"
       className="contact-section section-padding"
-      style={{
-        padding: "0 56px 120px",
-      }}
     >
       <div className="contact-panel">
         <Reveal>
@@ -60,7 +58,7 @@ export function Contact() {
   );
 }
 
-export function ContactRow({ icon, Icon, label, value, href, target }: ContactData) {
+export function ContactRow({ Icon, label, value, href, target }: ContactData) {
   const [hov, setHov] = useState(false);
   return (
     <a
@@ -82,19 +80,10 @@ export function ContactRow({ icon, Icon, label, value, href, target }: ContactDa
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        {Icon ? (
-          <Icon
-            aria-hidden="true"
-            style={{ fontSize: 22, color: COLORS.accent }}
-          />
-        ) : (
-          <span
-            className="material-symbols-outlined"
-            style={{ fontSize: 22, color: COLORS.accent }}
-          >
-            {icon}
-          </span>
-        )}
+        <Icon
+          aria-hidden="true"
+          style={{ fontSize: 22, color: COLORS.accent, flexShrink: 0 }}
+        />
         <div>
           <div
             style={{
@@ -119,17 +108,16 @@ export function ContactRow({ icon, Icon, label, value, href, target }: ContactDa
           </div>
         </div>
       </div>
-      <span
-        className="material-symbols-outlined"
+      <FiArrowUpRight
+        aria-hidden="true"
         style={{
           color: hov ? COLORS.accent : COLORS.muted,
           transform: hov ? "translate(2px,-2px)" : "none",
           transition: "all 0.2s",
           fontSize: 20,
+          flexShrink: 0,
         }}
-      >
-        north_east
-      </span>
+      />
     </a>
   );
 }

@@ -9,7 +9,6 @@ export function Skills() {
     <section
       id="skills"
       className="section-padding"
-      style={{ padding: "0 56px 140px" }}
     >
       <Reveal>
         <h2
@@ -18,7 +17,7 @@ export function Skills() {
             fontSize: "clamp(48px,7vw,88px)",
             lineHeight: 1,
             color: COLORS.white,
-            marginBottom: 42,
+            marginBottom: 32,
           }}
         >
           <ScrollText text="Skills" />
@@ -37,6 +36,12 @@ export function Skills() {
           <SkillGroup key={group.title} {...group} delay={i * 0.1} />
         ))}
       </div>
+      <p className="cv-supporting-skills">
+        Additional skills: Microsoft Word, Excel, and PowerPoint; IT support,
+        hardware and software troubleshooting, basic networking, and system
+        setup; Windows and macOS. Strengths: problem-solving, teamwork, fast
+        learning, and English for IT.
+      </p>
     </section>
   );
 }

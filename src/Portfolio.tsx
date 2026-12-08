@@ -4,8 +4,8 @@ import { Hero } from "./sections/Hero";
 import { Marquee } from "./sections/Marquee";
 import { About } from "./sections/About";
 import { Skills } from "./sections/Skills";
-import { University } from "./sections/University";
-import { ProjectDemos } from "./sections/ProjectDemos";
+import { Education, Experience } from "./sections/Career";
+import { VisualMerchandising } from "./sections/VisualMerchandising";
 import { Projects } from "./sections/Projects";
 import { GitHubActivity } from "./sections/GitHubActivity";
 import { Contact } from "./sections/Contact";
@@ -21,12 +21,11 @@ export function Portfolio() {
         <Hero />
         <Marquee />
         <About />
+        <Experience />
+        <VisualMerchandising />
+        <Education />
         <Divider />
         <Skills />
-        <Divider />
-        <University />
-        <Divider />
-        <ProjectDemos />
         <Divider />
         <Projects />
         <Divider />

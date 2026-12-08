@@ -16,7 +16,7 @@ const nunito = localFont({
 
 const title = "Sembunly (Sem Bunly) | Backend Developer & Software Engineering Student";
 const description =
-  "Sembunly is the portfolio of Sem Bunly, a Backend Developer and Software Engineering student in Phnom Penh, Cambodia. Explore projects, technical skills, GitHub activity, and contact details.";
+  "Sembunly (Sem Bunly), Backend Developer in Phnom Penh. Explore PHP, MySQL, EMR and API experience, software projects, education, and technical skills.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bunli-it.site"),

@@ -1,0 +1,25 @@
+.career-section { scroll-margin-top:110px; }
+.career-title { margin:0 0 32px; font-family:var(--font-body); font-size:clamp(44px,7vw,88px); line-height:1; letter-spacing:-0.055em; color:var(--color-white); }
+.career-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.career-list > div { min-width:0; }
+.career-card { height:100%; display:flex; flex-direction:column; align-items:flex-start; gap:24px; padding:clamp(22px,2.5vw,34px); border:1px solid var(--color-border); background:linear-gradient(145deg,rgba(255,255,255,0.035),rgba(255,255,255,0.012)); }
+.career-logo { width:120px; height:88px; flex:0 0 88px; display:flex; align-items:center; justify-content:center; padding:12px; border-radius:8px; background:#fff; }
+.career-logo img { width:96px; height:64px; object-fit:contain; }
+.career-logo-fallback { color:#334155; font-size:22px; font-weight:800; letter-spacing:0.06em; }
+.career-content { min-width:0; }
+.career-period { margin-bottom:8px; color:var(--color-accent); font-size:12px; font-weight:700; }
+.career-content h3 { margin-bottom:8px; color:var(--color-white); font-size:clamp(19px,2.5vw,25px); line-height:1.4; }
+.career-organization { color:var(--color-white); font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.career-organization a { color:inherit; text-decoration:none; }
+.career-organization a:hover { color:var(--color-accent); }
+.career-content ul { display:grid; gap:9px; margin:18px 0 0; padding-left:18px; color:var(--color-muted); font-size:14px; line-height:1.8; }
+.career-organization a:focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
+.cv-projects { margin-bottom:32px; }
+.cv-project-stack { margin-top:10px; color:var(--color-accent); font-size:12px; line-height:1.7; }
+.cv-supporting-skills { margin-top:24px; color:var(--color-muted); font-size:14px; line-height:1.8; }
+@media (max-width:1024px) {
+  .career-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .career-list { grid-template-columns:1fr; }
+}

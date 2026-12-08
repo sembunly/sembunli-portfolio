@@ -17,7 +17,9 @@ const personJsonLd = {
     addressLocality: "Phnom Penh",
     addressCountry: "KH",
   },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "BELTEI International University" },
+  worksFor: { "@type": "Organization", name: "UDAYA Technology Co., Ltd.", url: "https://www.udaya-tech.com/" },
+  memberOf: { "@type": "CollegeOrUniversity", name: "BELTEI International University" },
+  alumniOf: { "@type": "HighSchool", name: "Hun Sen Saang High School" },
   knowsAbout: [
     "Backend development",
     "Laravel",
@@ -27,6 +29,9 @@ const personJsonLd = {
     "React",
     "Flutter",
     "Databases",
+    "Electronic Medical Record systems",
+    "MySQL",
+    "API development",
   ],
   sameAs: [
     "https://github.com/sembunly",

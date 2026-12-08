@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { createElement, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import profileImg from "../assets/man1.png";
 import { socialLinks as profileLinks } from "../data/portfolioData";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
+import { HeroPhoto } from "../components/HeroPhoto";
+import styles from "./Hero.module.css";
 
 export function Hero() {
   const [loaded, setLoaded] = useState(false);
@@ -27,20 +27,19 @@ export function Hero() {
     <section
       id="home"
       style={{
-        minHeight: "min(900px, 100svh)",
         width: "100%",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "flex-end",
-        padding: "112px clamp(24px, 7vw, 104px) 0",
+        justifyContent: "center",
+        padding: "128px clamp(24px, 4vw, 56px) 24px",
         position: "relative",
         overflow: "hidden",
         background: "#000000",
       }}
     >
       <div
-        className="hero-content"
+        className={`hero-content ${styles.content}`}
         style={{
           width: "100%",
           maxWidth: "1400px",
@@ -50,17 +49,12 @@ export function Hero() {
           gap: "40px",
           position: "relative",
           zIndex: 2,
-          flexWrap: "wrap",
+          flexWrap: "nowrap",
         }}
       >
         {/* LEFT */}
         <div
-          className="hero-text"
-          style={{
-            flex: "1 1 540px",
-            minWidth: "280px",
-            paddingBottom: "24px",
-          }}
+          className={`hero-text ${styles.text}`}
         >
           <h1
             style={{
@@ -137,68 +131,7 @@ export function Hero() {
             </a> */}
           </div>
         </div>
-
-        {/* Portrait */}
-        <div
-          className="hero-image"
-          style={{
-            ...anim(0.3, "translateY(20px)"),
-            flex: "1 1 390px",
-            minWidth: "280px",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-end",
-            position: "relative",
-          }}
-        >
-          <div
-            className="hero-portrait-wrap"
-            style={{
-              position: "relative",
-              width: "min(100%, 560px)",
-              height: "clamp(400px, 44vw, 610px)",
-              minHeight: "400px",
-              overflow: "hidden",
-              borderRadius: 0,
-              background: "transparent",
-              border: "none",
-            }}
-          >
-            <Image
-              className="hero-portrait"
-              src={profileImg}
-              alt="Portrait of Sem Bunly, Backend Developer"
-              draggable="false"
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </div>
-
-          {/* <picture
-            style={{
-              width: "100%",
-              display: "flex",
-              justifyContent: "center",
-            }}
-          >
-            <source media="(max-width: 768px)" srcSet={profileImgMobile} />
-            <img
-              src={profileImg}
-              alt="Sem Bunly"
-              style={{
-                width: "100%",
-                maxWidth: "620px",
-                height: "auto",
-                objectFit: "contain",
-                display: "block",
-                marginBottom: "-20px",
-                userSelect: "none",
-                pointerEvents: "none",
-                filter: "drop-shadow(0 25px 45px rgba(77,240,192,0.18))",
-              }}
-            />
-          </picture> */}
-        </div>
+        <HeroPhoto />
       </div>
       <div className="hero-socials" aria-label="Social profiles">
         {profileLinks.map(({ label, value, href, Icon }, index) => {

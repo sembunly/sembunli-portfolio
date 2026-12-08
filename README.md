@@ -22,6 +22,5 @@ npm run build
 ## Routes
 
 - `/` — portfolio
-- `/resume` — embedded and downloadable resume
 
 SEO metadata, structured data, the web app manifest, `robots.txt`, and the sitemap are generated through the App Router.

@@ -48,13 +48,13 @@ export function useScrollDirection() {
   return dir;
 }
 
-export function useIsMobile() {
+export function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    const h = () => setIsMobile(window.innerWidth <= 768);
+    const h = () => setIsMobile(window.innerWidth <= breakpoint);
     h();
     window.addEventListener("resize", h);
     return () => window.removeEventListener("resize", h);
-  }, []);
+  }, [breakpoint]);
   return isMobile;
 }

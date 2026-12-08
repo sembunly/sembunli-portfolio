@@ -126,7 +126,6 @@ export function GitHubActivity() {
     <section
       id="activity"
       className="section-padding github-activity-section"
-      style={{ padding: "0 56px 140px" }}
     >
       <Reveal>
         <SectionLabel>Open source activity</SectionLabel>

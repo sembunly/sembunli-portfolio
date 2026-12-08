@@ -6,7 +6,7 @@ import { Counter, Reveal, ScrollText } from "../components/portfolio/Animations"
 
 export function About() {
   const stats = [
-    { num: "3rd Year", label: "Education", fontSize: 21 },
+    { num: "Year 3 · Semester 2", label: "Education", fontSize: 21 },
     {
       num: "BELTEI University",
       label: "University",
@@ -24,7 +24,6 @@ export function About() {
       id="about"
       className="about-section section-padding"
       style={{
-        padding: "132px 56px 148px",
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
         gap: "clamp(42px, 7vw, 96px)",
@@ -75,10 +74,10 @@ export function About() {
             maxWidth: 620,
           }}
         >
-          I&apos;m a Year 03 Software Engineering student at BELTEI International
-          University, currently working as a Backend Developer. I have a
-          foundation in both backend and frontend development, with experience
-          in building applications and designing user-friendly interfaces.
+          I&apos;m Sem Bunly (Sembunly), a Year 3, Semester 2 Software Engineering
+          student at BELTEI International University and a Backend Developer at
+          UDAYA Technology. I build PHP and MySQL applications, APIs, and
+          Electronic Medical Record (EMR) systems for public hospitals and clinics.
         </p>
         <p
           style={{
@@ -90,8 +89,11 @@ export function About() {
             maxWidth: 620,
           }}
         >
-          I believe great applications start with strong engineering principles,
-          thoughtful design, and well-structured systems.
+          I&apos;m expanding my Java, Spring Boot, and Flutter skills and seeking
+          a Software Developer opportunity to contribute to a team and learn
+          from experienced developers. My interests include backend and web
+          development, database management, mobile applications, microservices
+          architecture, and learning new technologies.
         </p>
       </Reveal>
       <Reveal delay={0.15}>

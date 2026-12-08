@@ -1,20 +1,23 @@
 import {
   FaCode,
   FaDatabase,
+  FaEnvelope,
   FaFacebook,
   FaGithub,
   FaInstagram,
   FaJava,
   FaLayerGroup,
   FaLinkedin,
+  FaPhoneAlt,
+  FaTelegramPlane,
   FaTools,
 } from "react-icons/fa";
 import { TbBrandCSharp } from "react-icons/tb";
 import {
-  SiAndroidstudio, SiCakephp, SiCplusplus, SiCss, SiDart, SiExpress,
+  SiAndroidstudio, SiBootstrap, SiCakephp, SiCplusplus, SiCss, SiDart, SiExpress,
   SiDocker, SiFlutter, SiGit, SiGithub, SiGitlab, SiHtml5, SiIntellijidea,
   SiJavascript, SiLaravel, SiMysql, SiNotion, SiPhp, SiPostgresql,
-  SiPostman, SiReact, SiSpringboot, SiSwagger, SiTailwindcss, SiTiktok,
+  SiPostman, SiReact, SiSpringboot, SiSubversion, SiSwagger, SiTailwindcss, SiTiktok,
 } from "react-icons/si";
 import classFeedbackImg from "../assets/biu-se/class-feedback.jpg";
 import kompotTripImg from "../assets/biu-se/biu-kompot-trip.jpg";
@@ -51,17 +54,18 @@ export const skillGroups: readonly SkillGroupData[] = [
     items: [
       ["Laravel", SiLaravel, "#ff2d20"],
       ["CakePHP", SiCakephp, "#d33c43"],
-      ["Spring Boot", SiSpringboot, "#6db33f"],
+      ["Spring Boot (Fundamentals)", SiSpringboot, "#6db33f"],
       ["Express.js", SiExpress, "#f0f4ff"],
       ["React", SiReact, "#61dafb"],
       ["Flutter", SiFlutter, "#54c5f8"],
       ["HTML", SiHtml5, "#e34f26"],
       ["CSS", SiCss, "#1572b6"],
+      ["Bootstrap", SiBootstrap, "#7952b3"],
       ["Tailwind CSS", SiTailwindcss, "#38bdf8"],
       ["MySQL", SiMysql, "#4479a1"],
       ["SQL Server", FaDatabase, "#cc2927"],
       ["PostgreSQL", SiPostgresql, "#4169e1"],
-      ["Oracle", FaDatabase, "#f80000"],
+      ["Oracle Database 26ai", FaDatabase, "#f80000"],
     ],
   },
   {
@@ -70,6 +74,7 @@ export const skillGroups: readonly SkillGroupData[] = [
     description: "Tools I use for development, version control, and testing.",
     items: [
       ["Git", SiGit, "#f05032"],
+      ["SVN", SiSubversion, "#809cc9"],
       ["GitHub", SiGithub, "#f0f4ff"],
       ["GitLab", SiGitlab, "#fc6d26"],
       ["VS Code", FaCode, "#22a7f2"],
@@ -80,6 +85,8 @@ export const skillGroups: readonly SkillGroupData[] = [
       ["Notion", SiNotion, "#f0f4ff"],
       ["Swagger", SiSwagger, "#85ea2d"],
       ["Docker", SiDocker, "#2496ed"],
+      ["SQL Developer", FaDatabase, "#f80000"],
+      ["pgAdmin 4", SiPostgresql, "#4169e1"],
     ],
   },
 ];
@@ -168,7 +175,20 @@ export const socialLinks: readonly SocialLinkData[] = [
 
 export const contacts: readonly ContactData[] = [
   {
-    icon: "mail",
+    Icon: FaPhoneAlt,
+    label: "Phone",
+    value: "010 800 921",
+    href: "tel:+85510800921",
+  },
+  {
+    Icon: FaTelegramPlane,
+    label: "Telegram",
+    value: "@bunly_main",
+    href: "https://t.me/bunly_main",
+    target: "_blank",
+  },
+  {
+    Icon: FaEnvelope,
     label: "Email",
     value: "sembunly2005@gmail.com",
     href: "mailto:sembunly2005@gmail.com",
