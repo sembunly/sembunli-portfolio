@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   keywords: [
     "Sem Bunly",
     "Sembunly",
+    "sembunly",
     "Sembunly Developer",
     "Sem Bunly Developer",
     "Sem Bunly Software Developer",

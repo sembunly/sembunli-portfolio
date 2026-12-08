@@ -6,7 +6,8 @@ Canonical URL: `https://www.sembunly.site/`
 
 - `src/config/site.ts` defines the canonical origin, existing page title, and existing description used by metadata and structured data.
 - Canonical, Open Graph, Twitter image URLs, Person, WebSite, ProfilePage, sitemap, and robots metadata use the canonical origin.
-- All existing keywords are retained, with `Sembunly Developer` added. Person and WebSite alternate names connect `Sem Bunly`, `Sembunly`, and `Sembunly Developer` without changing visible content.
+- All existing keywords are retained, with `Sembunly Developer` and lowercase `sembunly` added. Person and WebSite alternate names connect `Sem Bunly`, `Sembunly`, `sembunly`, and `Sembunly Developer` without changing visible content.
+- `trailingSlash: true` keeps the generated homepage canonical and Open Graph URL exactly `https://www.sembunly.site/`, matching the sitemap and structured data. `skipTrailingSlashRedirect: true` preserves incoming paths and avoids automatic slash redirects before the explicit domain redirects.
 - The only public page route is `/`. Existing section anchors, assets, social profiles, titles, descriptions, and UI are preserved. Do not add section fragments or nonexistent pages to the sitemap.
 - `vercel.json` defines explicit HTTP **301** redirects for both legacy portfolio hosts and the new non-www host. `next.config.ts` reuses those rules for `next start` and other Next.js hosts. Paths and query strings pass through to the equivalent URL; unknown paths continue to return 404 on the destination.
 
