@@ -9,7 +9,7 @@ export function HeroPhoto() {
         alt="Portrait of Sem Bunly"
         width={400}
         height={500}
-        sizes="(max-width: 899px) 280px, 400px"
+        sizes="(max-width: 899px) 280px, 340px"
         loading="eager"
         className={styles.photo}
       />

@@ -17,14 +17,5 @@ body {
 }
 
 .portfolio-entry--revealed {
-  animation: portfolio-reveal 900ms ease-out both;
-}
-
-@keyframes portfolio-reveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-entry--revealed { animation: none; }
+  opacity: 1;
 }

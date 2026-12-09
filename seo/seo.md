@@ -38,7 +38,7 @@ Google may temporarily fluctuate rankings while recrawling the move. Metadata an
 - `https://www.sembunly.site/robots.txt`
 - `https://www.sembunly.site/sitemap.xml`
 - `https://www.sembunly.site/manifest.webmanifest`
-- `https://www.sembunly.site/man1.png`
+- `https://www.sembunly.site/profile.jpg`
 
 Confirm each URL returns HTTP 200. Check the server-rendered homepage source for exactly one canonical URL, index/follow directives, absolute Open Graph and Twitter image URLs, and valid JSON-LD using the canonical host. Confirm the sitemap contains only the existing homepage URL and robots.txt advertises the new sitemap.
 

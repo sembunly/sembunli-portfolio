@@ -12,7 +12,7 @@ const personJsonLd = {
   name: "Sem Bunly",
   alternateName: ["Sembunly", "sembunly", "Sembunly Developer"],
   url: SITE_URL,
-  image: new URL("man1.png", SITE_URL).href,
+  image: new URL("profile.jpg", SITE_URL).href,
   mainEntityOfPage: { "@id": profilePageId },
   jobTitle: "Backend Developer",
   description: "Backend Developer and Software Engineering student based in Phnom Penh, Cambodia.",

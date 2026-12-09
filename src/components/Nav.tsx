@@ -27,12 +27,12 @@ export function Nav() {
           left: "50%",
           width: isMobile
             ? "calc(100% - 28px)"
-            : "min(1120px, calc(100% - 56px))",
+            : "min(980px, calc(100% - 56px))",
           zIndex: 1000,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: isMobile ? "9px 10px 9px 18px" : "9px 10px 9px 22px",
+          padding: isMobile ? "9px 10px 9px 18px" : "7px 8px 7px 18px",
           border: `1px solid ${scrolled ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.1)"}`,
           borderRadius: 999,
           backdropFilter: "blur(22px)",
@@ -48,7 +48,7 @@ export function Nav() {
           href="#home"
           style={{
             fontFamily: TYPOGRAPHY.body,
-            fontSize: isMobile ? 15 : 16,
+            fontSize: 15,
             fontWeight: 900,
             letterSpacing: "0.11em",
             color: COLORS.accent,
@@ -66,8 +66,8 @@ export function Nav() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 4,
-              padding: "0 10px",
+              gap: 2,
+              padding: "0 8px",
               border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: 999,
               background: "rgba(255,255,255,0.035)",
@@ -79,14 +79,14 @@ export function Nav() {
                 href={`#${s}`}
                 style={{
                   fontFamily: TYPOGRAPHY.body,
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.01em",
                   textTransform: "capitalize",
                   color: COLORS.white,
                   textDecoration: "none",
                   transition: "0.25s ease",
-                  padding: "11px 10px",
+                  padding: "9px 8px",
                   borderRadius: 999,
                 }}
                 onMouseEnter={(e) => {
@@ -111,14 +111,14 @@ export function Nav() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              padding: "12px 18px",
+              padding: "10px 16px",
               borderRadius: 999,
               background: COLORS.accent,
               color: "#03110e",
               textDecoration: "none",
               fontFamily: TYPOGRAPHY.body,
               fontWeight: 900,
-              fontSize: 13,
+              fontSize: 12,
               whiteSpace: "nowrap",
             }}
           >

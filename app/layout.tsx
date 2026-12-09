@@ -60,13 +60,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description:
       "Sembunly is Sem Bunly's Backend Developer portfolio. Explore projects, skills, and GitHub activity.",
-    images: [{ url: "/man1.png", alt: "Portrait of Sem Bunly, Backend Developer" }],
+    images: [{ url: "/profile.jpg", alt: "Portrait of Sem Bunly, Backend Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: "Sembunly is Sem Bunly's Backend Developer portfolio, with projects, technical skills, and GitHub activity.",
-    images: ["/man1.png"],
+    images: ["/profile.jpg"],
   },
   robots: {
     index: true,
