@@ -7,32 +7,36 @@ export interface CareerEntry {
   details: readonly string[];
 }
 
-// Source: sembunly_software_developer.txt. Overlapping UDAYA dates are retained as supplied.
+// UDAYA
 export const experience: readonly CareerEntry[] = [
   {
-    title: "Backend Developer",
+    title: "Backend Software Developer",
     organization: "UDAYA Technology Co., Ltd.",
-    period: "May 2026 – Present",
+    period: "Present",
     logo: "/logos/udaya.png",
     website: "https://www.udaya-tech.com/",
     details: [
-      "Develop and maintain Electronic Medical Record (EMR) systems using PHP and MySQL for public hospitals and clinics.",
-      "Develop and maintain APIs for data integration with the Ministry of Health, fix bugs, implement new features, and optimize SQL queries.",
-      "Integrate frontend and backend functionality using JavaScript, HTML, CSS, and AJAX; develop Flutter applications connected to backend APIs.",
-      "Provide on-site technical support and system maintenance at public hospitals.",
+      "Develop and maintain Electronic Medical Record (EMR) systems.",
+      "Implement new features and enhance existing system functionality.",
+      "Investigate and resolve system issues and software defects.",
+      "Optimize system performance and data processing.",
+      "Support system maintenance and production deployments.",
+      "Collaborate with team members to deliver reliable healthcare solutions.",
     ],
   },
   {
-    title: "Backend Developer Intern",
+    title: "Backend Software Developer Intern",
     organization: "UDAYA Technology Co., Ltd.",
-    period: "May 2026 – August 2026",
+    period: "2026",
     logo: "/logos/udaya.png",
     website: "https://www.udaya-tech.com/",
     details: [
-      "Assisted with PHP and MySQL EMR features, bug fixes, database operations, and system maintenance.",
-      "Used JavaScript, HTML, CSS, and AJAX for frontend-backend integration, learning backend and API workflows and implementing features from technical documentation.",
+      "Assisted in EMR system development, bug fixes, database operations, and system maintenance.",
+      "Supported system integration and feature implementation based on technical requirements and documentation.",
     ],
   },
+
+  // PEDRO
   {
     title: "Retail Sales Executive",
     organization: "PEDRO · M.W Metropolitan International Brands Co., Ltd.",
@@ -61,6 +65,8 @@ export const education: readonly CareerEntry[] = [
     title: "High School Diploma",
     organization: "Hun Sen Saang High School",
     period: "2023",
+    logo: "/logos/moeys.png",
+    website: "https://facebook.com/hunsengsaanghighschool",
     details: ["Completed secondary education."],
   },
   {

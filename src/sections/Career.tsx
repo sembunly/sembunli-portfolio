@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FiExternalLink } from "react-icons/fi";
 import { education, experience, type CareerEntry } from "../data/cv";
 import { Reveal } from "../components/portfolio/Animations";
 import { SectionLabel } from "../components/portfolio/Primitives";
@@ -31,7 +32,19 @@ function CareerSection({ id, title, label, entries }: {
                 <p className="career-period">{entry.period}</p>
                 <h3>{entry.title}</h3>
                 <p className="career-organization">
-                  {entry.website ? <a href={entry.website} target="_blank" rel="noopener noreferrer">{entry.organization}</a> : entry.organization}
+                  {entry.organization}
+                  {entry.website && (
+                    <a
+                      className="career-website-link"
+                      href={entry.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${entry.organization} website (opens in a new tab)`}
+                      title="Visit website (opens in a new tab)"
+                    >
+                      <FiExternalLink size={16} aria-hidden="true" focusable="false" />
+                    </a>
+                  )}
                 </p>
                 <ul>{entry.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
               </div>

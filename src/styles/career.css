@@ -11,6 +11,7 @@
 .career-content h3 { margin-bottom:8px; color:var(--color-white); font-size:clamp(19px,2.5vw,25px); line-height:1.4; }
 .career-organization { color:var(--color-white); font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
 .career-organization a { color:inherit; text-decoration:none; }
+.career-website-link { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:6px; border-radius:4px; vertical-align:middle; }
 .career-organization a:hover { color:var(--color-accent); }
 .career-content ul { display:grid; gap:9px; margin:18px 0 0; padding-left:18px; color:var(--color-muted); font-size:14px; line-height:1.8; }
 .career-organization a:focus-visible { outline:2px solid var(--color-accent); outline-offset:4px; }
