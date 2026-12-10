@@ -3,11 +3,15 @@ import type { IconType } from "react-icons";
 
 export type SkillItem = readonly [name: string, Icon: IconType, color: string];
 
+export interface SkillCategoryData {
+  title: string;
+  items: readonly SkillItem[];
+}
+
 export interface SkillGroupData {
   title: string;
-  icon: IconType;
   description: string;
-  items: readonly SkillItem[];
+  categories: readonly SkillCategoryData[];
 }
 
 export interface ProjectCardData {
