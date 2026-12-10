@@ -1,0 +1,152 @@
+.title {
+  margin: 0 0 40px;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2.25fr);
+  gap: clamp(28px, 4vw, 64px);
+  padding: 34px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary h3 {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.summary p {
+  max-width: 38ch;
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.categories {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+  align-content: start;
+}
+
+.category {
+  min-width: 0;
+}
+
+.category h4,
+.supporting h3 {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #0d1113;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  transition: background 0.2s ease;
+}
+
+.pill:hover {
+  background: #131b1c;
+}
+
+.pill span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+
+.supporting {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: 30px;
+  border-top: 1px solid var(--color-border);
+}
+
+.supporting p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .summary p {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 600px) {
+  .row {
+    padding: 28px 0;
+  }
+
+  .pills {
+    gap: 8px;
+  }
+
+  .pill {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .supporting {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}
