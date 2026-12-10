@@ -1,3 +1,7 @@
+import paymentProjectImage from "../assets/project/payment.jpg";
+import monitorProjectImage from "../assets/project/monitor-cpp.jpg";
+import newsProjectImage from "../assets/project/splash-screen.jpg";
+
 export interface CareerEntry {
   title: string;
   organization: string;
@@ -81,27 +85,39 @@ export const education: readonly CareerEntry[] = [
 
 export const cvProjects = [
   {
-    name: "Spring Security Auth JWT",
-    stack: "Java · Spring Boot · Spring Security · JWT · PostgreSQL · Docker",
-    description: "A secure REST API with JWT authentication, role-based authorization, PostgreSQL integration, and Docker support.",
-    url: "https://github.com/sembunly/spring_security_auth_jwt_demo",
-  },
-  {
     name: "Laravel Bakong Payment",
     stack: "Laravel · PHP · MySQL · Bootstrap · Bakong API",
     description: "A real-time payment system that generates QR codes and automatically verifies transactions through the Bakong API.",
     url: "https://github.com/sembunly/Laravel-KHQR-Payment",
+    image: paymentProjectImage,
+    imageAlt: "Laravel Bakong payment integration project preview",
   },
   {
-    name: "Student CRUD System",
-    stack: "C# · .NET · SQL Server",
-    description: "A Windows Forms application with CRUD operations, SQL Server integration, and validation that prevents future dates of birth.",
+    name: "System Monitor Desktop",
+    stack: "C++20 · Qt 6 · CMake",
+    description: "A desktop application for monitoring CPU, memory, swap, and disk usage with live gauges and performance charts.",
+    url: "https://github.com/sembunly/system-monitor-desktop",
+    image: monitorProjectImage,
+    imageAlt: "System Monitor Desktop dashboard with CPU, RAM, swap, and disk charts",
   },
   {
     name: "NEWS Flutter App",
     stack: "Flutter · Dart · GetX · Dio · GetStorage · GNews API",
     description: "A multilingual news application with English and Khmer localization, light and dark themes, and detailed article views.",
     url: "https://github.com/sembunly/news_app",
+    image: newsProjectImage,
+    imageAlt: "News App preview showing English and Khmer screens with light and dark themes",
+  },
+  {
+    name: "Spring Security Auth JWT",
+    stack: "Java · Spring Boot · Spring Security · JWT · PostgreSQL · Docker",
+    description: "A secure REST API with JWT authentication, role-based authorization, PostgreSQL integration, and Docker support.",
+    url: "https://github.com/sembunly/spring_security_auth_jwt_demo",
+  },
+  {
+    name: "Student CRUD System",
+    stack: "C# · .NET · SQL Server",
+    description: "A Windows Forms application with CRUD operations, SQL Server integration, and validation that prevents future dates of birth.",
   },
   {
     name: "E-Commerce Website",
