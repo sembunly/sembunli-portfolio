@@ -21,10 +21,6 @@
         .hero-social-copy small { overflow:hidden; color:var(--color-white); font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
         .hero-portrait-wrap { isolation:isolate; }
         .hero-portrait { position:absolute; left:50%; bottom:-4px; width:min(104%,620px); max-height:100%; height:auto; display:block; object-fit:contain; transform:translateX(-50%); user-select:none; pointer-events:none; }
-        .skill-group-card { padding:32px 28px; border:1px solid rgba(220,228,240,0.15); background:linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012)); transition:background 0.25s ease; }
-        .skill-group-card:hover { background:linear-gradient(145deg,rgba(77,240,192,0.055),rgba(255,255,255,0.015)); }
-        .skill-group-description { min-height:44px; margin:0 0 22px; color:var(--color-muted); font-size:13px; line-height:1.7; }
-        .skill-tile:hover { background:rgba(255,255,255,0.08) !important; border-color:rgba(77,240,192,0.5) !important; transform:translateY(-2px); }
         .github-repos-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
         .project-demos-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
         .github-repos-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
@@ -137,7 +133,6 @@
           .hero-section { padding: 0 5% !important; }
           .about-section, .contact-section { grid-template-columns: 1fr !important; gap: 40px !important; }
           .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .university-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
           .project-demos-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
           .github-repos-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -172,9 +167,6 @@
           .skills-grid { grid-template-columns: 1fr !important; }
           .university-grid { grid-template-columns: 1fr !important; }
           .project-demos-grid { grid-template-columns: 1fr; }
-          .skill-groups { grid-template-columns: 1fr !important; gap: 30px !important; }
-          .skill-group-card { padding:26px 22px !important; }
-          .skill-tile { min-height: 42px !important; padding: 7px 10px !important; font-size: 12px !important; }
           .contact-panel { padding:28px 22px; gap:30px; }
           .contact-methods { grid-template-columns:1fr; }
           .hero-socials { gap:8px; }
