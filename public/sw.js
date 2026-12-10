@@ -1,4 +1,6 @@
-const CACHE_NAME = "sembunly-portfolio-v5";
+const CACHE_PREFIX = "sembunly-portfolio-";
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
+const IS_LOCAL_PREVIEW = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -10,29 +12,39 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
-  );
+  if (!IS_LOCAL_PREVIEW) {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    );
+  }
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-        )
-      )
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith(CACHE_PREFIX) && (IS_LOCAL_PREVIEW || key !== CACHE_NAME))
+          .map((key) => caches.delete(key))
+      );
+
+      if (IS_LOCAL_PREVIEW) {
+        // Retire workers installed by older previews, even if their cached JS is still running.
+        await self.registration.unregister();
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        await Promise.all(windows.map((client) => client.navigate(client.url).catch(() => null)));
+        return;
+      }
+
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  if (IS_LOCAL_PREVIEW || event.request.method !== "GET") return;
 
   // Always request current HTML so a new Vercel deployment is discoverable.
   // Versioned Next.js assets remain safely cached by the strategy below.
