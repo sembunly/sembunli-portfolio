@@ -3,8 +3,10 @@ import { skillGroups } from "../data/portfolioData";
 import { COLORS, SURFACES } from "../theme/tokens";
 
 export function Marquee() {
-  const items = skillGroups.flatMap(({ items: groupItems }) =>
-    groupItems.map(([name, Icon, color]) => ({ name, Icon, color })),
+  const items = skillGroups.flatMap(({ categories }) =>
+    categories.flatMap(({ items: categoryItems }) =>
+      categoryItems.map(([name, Icon, color]) => ({ name, Icon, color })),
+    ),
   );
 
   const doubled = [...items, ...items];
