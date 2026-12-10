@@ -1,111 +1,73 @@
 import { createElement } from "react";
 import { skillGroups } from "../data/portfolioData";
-import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import { Reveal, ScrollText } from "../components/portfolio/Animations";
 import type { SkillGroupData } from "../types/portfolio";
+import styles from "./Skills.module.css";
 
 export function Skills() {
   return (
-    <section
-      id="skills"
-      className="section-padding"
-    >
+    <section id="skills" className="section-padding" aria-labelledby="skills-title">
       <Reveal>
-        <h2
-          style={{
-            fontFamily: TYPOGRAPHY.body,
-            fontSize: "clamp(48px,7vw,88px)",
-            lineHeight: 1,
-            color: COLORS.white,
-            marginBottom: 32,
-          }}
-        >
+        <h2 id="skills-title" className={styles.title}>
           <ScrollText text="Skills" />
         </h2>
       </Reveal>
-      <div
-        className="skill-groups"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3,1fr)",
-          gap: 28,
-          alignItems: "stretch",
-        }}
-      >
-        {skillGroups.map((group, i) => (
-          <SkillGroup key={group.title} {...group} delay={i * 0.1} />
+      <div className={styles.groups}>
+        {skillGroups.map((group, index) => (
+          <SkillGroup key={group.title} {...group} delay={index * 0.1} />
         ))}
       </div>
-      <p className="cv-supporting-skills">
-        Additional skills: Microsoft Word, Excel, and PowerPoint; IT support,
-        hardware and software troubleshooting, basic networking, and system
-        setup; Windows and macOS. Strengths: problem-solving, teamwork, fast
-        learning, and English for IT.
-      </p>
+      <Reveal>
+        <div className={styles.supporting}>
+          <div>
+            <h3>Also comfortable with</h3>
+            <p>Microsoft Word, Excel, and PowerPoint; Windows and macOS.</p>
+          </div>
+          <div>
+            <h3>IT support</h3>
+            <p>Hardware and software troubleshooting, basic networking, and system setup.</p>
+          </div>
+          <div>
+            <h3>Strengths</h3>
+            <p>Problem-solving, teamwork, fast learning, and English for IT.</p>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
 
-export function SkillGroup({
-  title,
-  icon: GroupIconComponent,
-  description,
-  items,
-  delay,
-}: SkillGroupData & { delay?: number }) {
+export function SkillGroup({ title, description, categories, delay }: SkillGroupData & { delay?: number }) {
+  const groupId = `skills-${title.toLowerCase().replace(/\W+/g, "-")}`;
+
   return (
     <Reveal delay={delay}>
-      <div className="skill-group-card" style={{ height: "100%" }}>
-        {createElement(GroupIconComponent, {
-          "aria-hidden": true,
-          style: { color: COLORS.accent2, fontSize: 32, marginBottom: 22 },
-        })}
-        <div
-          style={{
-            fontFamily: TYPOGRAPHY.body,
-            fontSize: "clamp(22px, 2vw, 28px)",
-            fontWeight: 700,
-            letterSpacing: "0.01em",
-            color: COLORS.white,
-            marginBottom: 12,
-          }}
-        >
-          {title}
+      <article className={styles.row} aria-labelledby={groupId}>
+        <div className={styles.summary}>
+          <h3 id={groupId}>{title}</h3>
+          <p>{description}</p>
         </div>
-        <p className="skill-group-description">{description}</p>
-        <div
-          className="skill-tile-list"
-          style={{ display: "flex", flexWrap: "wrap", gap: 10 }}
-        >
-          {items.map(([name, IconComponent, color]) => (
-            <div
-              key={name}
-              className="skill-tile"
-              style={{
-                minHeight: 44,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 9,
-                padding: "7px 11px",
-                border: "1px solid rgba(220,228,240,0.15)",
-                background: "rgba(255,255,255,0.035)",
-                color: COLORS.white,
-                fontSize: 13,
-                fontWeight: 700,
-                whiteSpace: "nowrap",
-                transition:
-                  "background 0.2s ease, border-color 0.2s ease, transform 0.2s ease",
-              }}
-            >
-              {createElement(IconComponent, {
-                "aria-hidden": true,
-                style: { color, fontSize: 20, flexShrink: 0 },
-              })}
-              <span>{name}</span>
+        <div className={styles.categories}>
+          {categories.map((category) => (
+            <div className={styles.category} key={category.title}>
+              <h4>{category.title}</h4>
+              <ul className={styles.pills}>
+                {category.items.map(([name, Icon, color]) => (
+                  <li className={styles.pill} key={name}>
+                    {createElement(Icon, {
+                      "aria-hidden": true,
+                      focusable: "false",
+                      className: styles.icon,
+                      style: { color },
+                    })}
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-      </div>
+      </article>
     </Reveal>
   );
 }
