@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FaCodeBranch, FaGithub, FaStar } from "react-icons/fa";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import { Reveal, ScrollText } from "../components/portfolio/Animations";
@@ -35,15 +36,34 @@ export function Projects() {
 
       <div className="github-repos-grid cv-projects">
         {cvProjects.map((project) => (
-          <article className="github-repo-card" key={project.name}>
-            <h3>{project.name}</h3>
-            <p className="cv-project-stack">{project.stack}</p>
-            <p className="github-repo-description">{project.description}</p>
-            {"url" in project && (
-              <a className="github-repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
-                Source code <span aria-hidden="true">↗</span>
+          <article className="github-repo-card cv-project-card" key={project.name}>
+            {"image" in project && (
+              <a
+                className="cv-project-image"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.name} on GitHub (opens in a new tab)`}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 46vw, 31vw"
+                  placeholder="blur"
+                />
               </a>
             )}
+            <div className="cv-project-content">
+              <h3>{project.name}</h3>
+              <p className="cv-project-stack">{project.stack}</p>
+              <p className="github-repo-description">{project.description}</p>
+              {"url" in project && (
+                <a className="github-repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                  Source code <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
