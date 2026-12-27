@@ -41,8 +41,6 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/sembunly",
     "https://www.linkedin.com/in/sembunly/",
-    "https://www.instagram.com/sem.bunli",
-    "https://www.facebook.com/sem.bunlisem.14jan",
   ],
 };
 

@@ -20,7 +20,7 @@ function CareerSection({ id, title, label, entries, children }: {
         <SectionLabel>{label}</SectionLabel>
         <h2 id={`${id}-title`} className="career-title">{title}</h2>
       </Reveal>
-      <div className="career-list">
+      <div className={`career-list${id === "experience" ? " career-list-experience" : ""}`}>
         {entries.map((entry, index) => (
           <Reveal key={`${entry.organization}-${entry.title}`} delay={index * 0.08}>
             <article className="career-card">

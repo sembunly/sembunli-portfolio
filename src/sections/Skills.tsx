@@ -1,4 +1,3 @@
-import { createElement } from "react";
 import { skillGroups } from "../data/portfolioData";
 import { Reveal, ScrollText } from "../components/portfolio/Animations";
 import type { SkillGroupData } from "../types/portfolio";
@@ -51,16 +50,10 @@ export function SkillGroup({ title, description, categories, delay }: SkillGroup
           {categories.map((category) => (
             <div className={styles.category} key={category.title}>
               <h4>{category.title}</h4>
-              <ul className={styles.pills}>
-                {category.items.map(([name, Icon, color]) => (
-                  <li className={styles.pill} key={name}>
-                    {createElement(Icon, {
-                      "aria-hidden": true,
-                      focusable: "false",
-                      className: styles.icon,
-                      style: { color },
-                    })}
-                    <span>{name}</span>
+              <ul className={styles.skillList}>
+                {category.items.map(([name]) => (
+                  <li className={styles.skill} key={name}>
+                    {name}
                   </li>
                 ))}
               </ul>

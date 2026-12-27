@@ -1,9 +1,7 @@
 import {
   FaDatabase,
   FaEnvelope,
-  FaFacebook,
   FaGithub,
-  FaInstagram,
   FaJava,
   FaLinkedin,
   FaPhoneAlt,
@@ -16,7 +14,7 @@ import {
   SiAndroidstudio, SiBootstrap, SiCakephp, SiClion, SiCplusplus, SiCss, SiDart, SiDotnet, SiExpress,
   SiDocker, SiFlutter, SiGit, SiGithub, SiGitlab, SiHtml5, SiIntellijidea,
   SiJavascript, SiLaravel, SiMysql, SiNotion, SiPhp, SiPostgresql,
-  SiPhpmyadmin, SiPostman, SiReact, SiRider, SiSpringboot, SiSubversion, SiSwagger, SiTailwindcss, SiTiktok,
+  SiPhpmyadmin, SiPostman, SiReact, SiRider, SiSpringboot, SiSubversion, SiSwagger, SiTailwindcss, SiXcode,
 } from "react-icons/si";
 import classFeedbackImg from "../assets/biu-se/class-feedback.jpg";
 import kompotTripImg from "../assets/biu-se/biu-kompot-trip.jpg";
@@ -108,6 +106,7 @@ export const skillGroups: readonly SkillGroupData[] = [
           ["Android Studio", SiAndroidstudio, "#3ddc84"],
           ["JetBrains Rider", SiRider, "#ff637b"],
           ["CLion", SiClion, "#21d789"],
+          ["Xcode", SiXcode, "#147efb"],
         ],
       },
       {
@@ -195,16 +194,16 @@ export const socialLinks: readonly SocialLinkData[] = [
     Icon: FaLinkedin,
   },
   {
-    label: "Instagram",
-    value: "@sem.bunli",
-    href: "https://www.instagram.com/sem.bunli",
-    Icon: FaInstagram,
+    label: "Gmail",
+    value: "sembunly2005@gmail.com",
+    href: "mailto:sembunly2005@gmail.com",
+    Icon: FaEnvelope,
   },
   {
-    label: "Facebook",
-    value: "Sem Bunly",
-    href: "https://www.facebook.com/sem.bunlisem.14jan",
-    Icon: FaFacebook,
+    label: "Telegram",
+    value: "@bunly_main",
+    href: "https://t.me/bunly_main",
+    Icon: FaTelegramPlane,
   },
 ];
 
@@ -242,26 +241,5 @@ export const contacts: readonly ContactData[] = [
     href: "https://www.linkedin.com/in/sembunly/",
     target: "_blank",
     Icon: FaLinkedin,
-  },
-  {
-    label: "Instagram",
-    value: "instagram.com/sem.bunli",
-    href: "https://www.instagram.com/sem.bunli",
-    target: "_blank",
-    Icon: FaInstagram,
-  },
-  {
-    label: "Facebook",
-    value: "facebook.com/sem.bunlisem.14jan",
-    href: "https://www.facebook.com/sem.bunlisem.14jan",
-    target: "_blank",
-    Icon: FaFacebook,
-  },
-  {
-    label: "TikTok",
-    value: "tiktok.com/@s.bunli.jan14",
-    href: "https://www.tiktok.com/@s.bunli.jan14",
-    target: "_blank",
-    Icon: SiTiktok,
   },
 ];

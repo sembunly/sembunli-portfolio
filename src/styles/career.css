@@ -1,6 +1,7 @@
 .career-section { scroll-margin-top:110px; }
 .career-title { margin:0 0 32px; font-family:var(--font-body); font-size:clamp(44px,7vw,88px); line-height:1; letter-spacing:-0.055em; color:var(--color-white); }
 .career-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.career-list-experience { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .career-list > div { min-width:0; }
 .career-card { height:100%; display:flex; flex-direction:column; align-items:flex-start; gap:24px; padding:clamp(22px,2.5vw,34px); border:1px solid var(--color-border); background:linear-gradient(145deg,rgba(255,255,255,0.035),rgba(255,255,255,0.012)); }
 .career-logo { width:120px; height:88px; flex:0 0 88px; display:flex; align-items:center; justify-content:center; padding:12px; border-radius:8px; background:#fff; }

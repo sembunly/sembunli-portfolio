@@ -16,7 +16,7 @@ export const experience: readonly CareerEntry[] = [
   {
     title: "Backend Software Developer",
     organization: "UDAYA Technology Co., Ltd.",
-    period: "Present",
+    period: "May 2026 – Present",
     logo: "/logos/udaya.png",
     website: "https://www.udaya-tech.com/",
     details: [
@@ -28,18 +28,6 @@ export const experience: readonly CareerEntry[] = [
       "Collaborate with team members to deliver reliable healthcare solutions.",
     ],
   },
-  {
-    title: "Backend Software Developer Intern",
-    organization: "UDAYA Technology Co., Ltd.",
-    period: "2026",
-    logo: "/logos/udaya.png",
-    website: "https://www.udaya-tech.com/",
-    details: [
-      "Assisted in EMR system development, bug fixes, database operations, and system maintenance.",
-      "Supported system integration and feature implementation based on technical requirements and documentation.",
-    ],
-  },
-
   // PEDRO
   {
     title: "Retail Sales Executive",
@@ -70,7 +58,6 @@ export const education: readonly CareerEntry[] = [
     organization: "Hun Sen Saang High School",
     period: "2023",
     logo: "/logos/moeys.png",
-    website: "https://facebook.com/hunsengsaanghighschool",
     details: ["Completed secondary education."],
   },
   {
