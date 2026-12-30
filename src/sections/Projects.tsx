@@ -13,10 +13,7 @@ export function Projects() {
   const { repositories, status } = useGitHubRepositories();
 
   return (
-    <section
-      id="projects"
-      className="section-padding"
-    >
+    <section id="projects" className="section-padding">
       <Reveal>
         <SectionLabel>Selected projects & GitHub</SectionLabel>
         <h2
@@ -36,7 +33,10 @@ export function Projects() {
 
       <div className="github-repos-grid cv-projects">
         {cvProjects.map((project) => (
-          <article className="github-repo-card cv-project-card" key={project.name}>
+          <article
+            className="github-repo-card cv-project-card"
+            key={project.name}
+          >
             {"image" in project && (
               <a
                 className="cv-project-image"
@@ -59,7 +59,12 @@ export function Projects() {
               <p className="cv-project-stack">{project.stack}</p>
               <p className="github-repo-description">{project.description}</p>
               {"url" in project && (
-                <a className="github-repo-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="github-repo-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Source code <span aria-hidden="true">↗</span>
                 </a>
               )}
@@ -71,7 +76,11 @@ export function Projects() {
       <div className="github-repos-grid" aria-busy={status === "loading"}>
         {status === "loading" &&
           Array.from({ length: 9 }, (_, index) => (
-            <div className="github-repo-skeleton" key={index} aria-hidden="true">
+            <div
+              className="github-repo-skeleton"
+              key={index}
+              aria-hidden="true"
+            >
               <span />
               <span />
               <span />
@@ -95,7 +104,11 @@ export function Projects() {
   );
 }
 
-export function GitHubRepositoryCard({ repository }: { repository: GitHubRepository }) {
+export function GitHubRepositoryCard({
+  repository,
+}: {
+  repository: GitHubRepository;
+}) {
   return (
     <article className="github-repo-card">
       <div className="github-repo-heading">
@@ -117,7 +130,10 @@ export function GitHubRepositoryCard({ repository }: { repository: GitHubReposit
       <div className="github-repo-footer">
         <div className="github-repo-meta" aria-label="Repository details">
           {repository.language && (
-            <span className="github-repo-language" aria-label={`Language: ${repository.language}`}>
+            <span
+              className="github-repo-language"
+              aria-label={`Language: ${repository.language}`}
+            >
               {repository.language}
             </span>
           )}

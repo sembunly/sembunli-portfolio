@@ -19,8 +19,16 @@ export function useGitHubActivity() {
         setStatus("success");
       })
       .catch((requestError: unknown) => {
-        if (requestError instanceof DOMException && requestError.name === "AbortError") return;
-        setError(requestError instanceof Error ? requestError.message : "Unable to load GitHub activity.");
+        if (
+          requestError instanceof DOMException &&
+          requestError.name === "AbortError"
+        )
+          return;
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Unable to load GitHub activity.",
+        );
         setStatus("error");
       });
 

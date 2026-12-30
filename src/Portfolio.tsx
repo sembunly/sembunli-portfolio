@@ -1,4 +1,3 @@
-import { Nav } from "./components/Nav";
 import { Divider, Footer } from "./components/portfolio/Primitives";
 import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
@@ -15,7 +14,6 @@ import "./styles/portfolio.css";
 export function Portfolio() {
   return (
     <>
-      <Nav />
       <main>
         <Hero />
         {/* <Marquee /> */}

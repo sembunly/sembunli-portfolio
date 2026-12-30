@@ -15,13 +15,14 @@ export function Hero() {
     return () => clearTimeout(timer);
   }, []);
 
-  const anim = (delay: number, targetTransform = "translateY(0)"): CSSProperties => ({
+  const anim = (
+    delay: number,
+    targetTransform = "translateY(0)",
+  ): CSSProperties => ({
     opacity: loaded ? 1 : 0,
     transform: loaded ? targetTransform : "translateY(40px)",
     transition: `all 1s ${delay}s cubic-bezier(0.22,1,0.36,1)`,
   });
-
-
 
   return (
     <section
@@ -53,9 +54,7 @@ export function Hero() {
         }}
       >
         {/* LEFT */}
-        <div
-          className={`hero-text ${styles.text}`}
-        >
+        <div className={`hero-text ${styles.text}`}>
           <h1
             style={{
               ...anim(0.2),
@@ -86,7 +85,8 @@ export function Hero() {
               letterSpacing: "0.01em",
             }}
           >
-            Backend developer and software engineering student, building APIs and the databases behind them.
+            Backend developer and software engineering student, building APIs
+            and the databases behind them.
           </p>
 
           <div
@@ -136,22 +136,22 @@ export function Hero() {
       <div className="hero-socials" aria-label="Social profiles">
         {profileLinks.map(({ label, value, href, Icon }, index) => {
           return (
-          <a
-            key={label}
-            className="hero-social-card"
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ ...anim(0.58 + index * 0.06) }}
-          >
-            <span className="hero-social-icon">
-              {createElement(Icon, { "aria-hidden": true })}
-            </span>
-            <span className="hero-social-copy">
-              <strong>{label}</strong>
-              <small>{value}</small>
-            </span>
-          </a>
+            <a
+              key={label}
+              className="hero-social-card"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ ...anim(0.58 + index * 0.06) }}
+            >
+              <span className="hero-social-icon">
+                {createElement(Icon, { "aria-hidden": true })}
+              </span>
+              <span className="hero-social-copy">
+                <strong>{label}</strong>
+                <small>{value}</small>
+              </span>
+            </a>
           );
         })}
       </div>

@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
-import { Counter, Reveal, ScrollText } from "../components/portfolio/Animations";
+import {
+  Counter,
+  Reveal,
+  ScrollText,
+} from "../components/portfolio/Animations";
 
 export function About() {
   const stats = [
@@ -74,10 +78,11 @@ export function About() {
             maxWidth: 620,
           }}
         >
-          I&apos;m Sem Bunly (Sembunly), a Year 3, Semester 2 Software Engineering
-          student at BELTEI International University and a Backend Developer at
-          UDAYA Technology. I build PHP and MySQL applications, APIs, and
-          Electronic Medical Record (EMR) systems for public hospitals and clinics.
+          I&apos;m Sem Bunly (Sembunly), a Year 3, Semester 2 Software
+          Engineering student at BELTEI International University and a Backend
+          Developer at UDAYA Technology. I build PHP and MySQL applications,
+          APIs, and Electronic Medical Record (EMR) systems for public hospitals
+          and clinics.
         </p>
         <p
           style={{
@@ -89,11 +94,11 @@ export function About() {
             maxWidth: 620,
           }}
         >
-          I&apos;m expanding my Java, Spring Boot, and Flutter skills and seeking
-          a Software Developer opportunity to contribute to a team and learn
-          from experienced developers. My interests include backend and web
-          development, database management, mobile applications, microservices
-          architecture, and learning new technologies.
+          I&apos;m expanding my Java, Spring Boot, and Flutter skills and
+          seeking a Software Developer opportunity to contribute to a team and
+          learn from experienced developers. My interests include backend and
+          web development, database management, mobile applications,
+          microservices architecture, and learning new technologies.
         </p>
       </Reveal>
       <Reveal delay={0.15}>

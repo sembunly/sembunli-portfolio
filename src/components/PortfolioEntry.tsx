@@ -17,8 +17,11 @@ export function PortfolioEntry({ children }: { children: ReactNode }) {
         await Promise.all(
           registrations
             .filter((registration) =>
-              [registration.active, registration.waiting, registration.installing]
-                .some((worker) => worker?.scriptURL === workerUrl),
+              [
+                registration.active,
+                registration.waiting,
+                registration.installing,
+              ].some((worker) => worker?.scriptURL === workerUrl),
             )
             .map((registration) => registration.unregister()),
         );
@@ -42,7 +45,8 @@ export function PortfolioEntry({ children }: { children: ReactNode }) {
       return;
     }
 
-    const register = () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    const register = () =>
+      void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     if (document.readyState === "complete") register();
     else window.addEventListener("load", register, { once: true });
     return () => window.removeEventListener("load", register);
@@ -50,7 +54,9 @@ export function PortfolioEntry({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className={`portfolio-entry ${showSplash ? "portfolio-entry--loading" : "portfolio-entry--revealed"}`}>
+      <div
+        className={`portfolio-entry ${showSplash ? "portfolio-entry--loading" : "portfolio-entry--revealed"}`}
+      >
         {children}
       </div>
       {showSplash && <SplashScreen onFinish={finishSplash} />}

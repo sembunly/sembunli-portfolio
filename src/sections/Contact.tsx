@@ -10,10 +10,7 @@ import type { ContactData } from "../types/portfolio";
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="contact-section section-padding"
-    >
+    <section id="contact" className="contact-section section-padding">
       <div className="contact-panel">
         <Reveal>
           <div className="contact-intro">

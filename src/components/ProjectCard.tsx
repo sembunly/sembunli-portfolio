@@ -7,7 +7,9 @@ import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import { Reveal } from "./portfolio/Animations";
 import type { ProjectCardData } from "../types/portfolio";
 
-interface ProjectCardProps extends ProjectCardData { delay?: number }
+interface ProjectCardProps extends ProjectCardData {
+  delay?: number;
+}
 
 export function ProjectCard({
   num,

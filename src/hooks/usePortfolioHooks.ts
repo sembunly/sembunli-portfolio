@@ -12,7 +12,9 @@ export function useScrollY() {
   return y;
 }
 
-export function useInView<T extends HTMLElement = HTMLDivElement>(threshold = 0.15) {
+export function useInView<T extends HTMLElement = HTMLDivElement>(
+  threshold = 0.15,
+) {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {

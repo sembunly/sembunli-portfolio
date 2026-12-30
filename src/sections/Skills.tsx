@@ -5,12 +5,18 @@ import styles from "./Skills.module.css";
 
 export function Skills() {
   return (
-    <section id="skills" className="section-padding" aria-labelledby="skills-title">
+    <section
+      id="skills"
+      className="section-padding"
+      aria-labelledby="skills-title"
+    >
       <Reveal>
         <h2 id="skills-title" className={styles.title}>
           <ScrollText text="Skills" />
         </h2>
-        <p className={styles.intro}>What I use to build apps, from database to frontend.</p>
+        <p className={styles.intro}>
+          What I use to build apps, from database to frontend.
+        </p>
       </Reveal>
       <div className={styles.groups}>
         {skillGroups.map((group, index) => (
@@ -30,13 +36,19 @@ export function Skills() {
   );
 }
 
-export function SkillGroup({ title, description, categories, delay }: SkillGroupData & { delay?: number }) {
+export function SkillGroup({
+  title,
+  categories,
+  delay,
+}: SkillGroupData & { delay?: number }) {
   const groupId = `skills-${title.toLowerCase().replace(/\W+/g, "-")}`;
 
   return (
     <Reveal delay={delay}>
       <article className={styles.row} aria-labelledby={groupId}>
-        <h3 className={styles.groupTitle} id={groupId}>{title}</h3>
+        <h3 className={styles.groupTitle} id={groupId}>
+          {title}
+        </h3>
         <div className={styles.categories}>
           {categories.map((category) => (
             <div className={styles.category} key={category.title}>

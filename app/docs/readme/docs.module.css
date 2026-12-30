@@ -1,0 +1,36 @@
+.page { width: 100%; height: 100dvh; padding: 100px 24px 20px; overflow: hidden; background: #000; color: #f5f7fa; }
+.header { display:flex; align-items:center; gap:22px; max-width:1400px; margin:0 auto 24px; padding-bottom:18px; border-bottom:1px solid #1a1a1a; color:rgba(255,255,255,.58); font-size:13px; }
+.brand { color:#4df0c0; font-size:15px; font-weight:900; letter-spacing:.1em; text-decoration:none; }
+.layout { display:grid; grid-template-columns:minmax(260px, 20vw) minmax(0,1fr); gap:20px; width:100%; height:calc(100% - 8px); margin:0; }
+.sidebar { position:sticky; top:88px; align-self:start; height:calc(100dvh - 108px); overflow:auto; padding:16px; border:1px solid #1a1a1a; border-radius:12px; background:#080808; }
+.searchLabel { display:block; margin-bottom:10px; color:#4df0c0; font-size:13px; font-weight:800; }
+.search { width:100%; padding:11px 12px; border:1px solid #242a31; border-radius:7px; outline:none; background:#050608; color:#fff; font:inherit; font-size:13px; }
+.search:focus { border-color:#4df0c0; box-shadow:0 0 0 2px rgb(77 240 192 / 12%); }
+.repoList { display:grid; gap:4px; margin-top:12px; }
+.repoLink { display:grid; gap:5px; padding:10px; border:1px solid transparent; border-radius:7px; color:#e9eef3; text-decoration:none; }
+.repoLink strong { font-size:13px; }
+.repoLink span { display:-webkit-box; overflow:hidden; color:rgba(255,255,255,.55); font-size:11px; line-height:1.5; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.repoLink:hover,.active { border-color:rgb(77 240 192 / 25%); background:rgb(77 240 192 / 7%); color:#4df0c0; }
+.content { min-width:0; min-height:0; overflow:auto; padding:clamp(24px, 3vw, 48px); border:1px solid #1a1a1a; border-radius:12px; background:linear-gradient(145deg,#090b0d,#050505); }
+.repoHeading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:24px; border-bottom:1px solid #1a1a1a; }
+.repoHeading p { margin:0 0 8px; color:#4df0c0; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+.repoHeading h1 { margin:0; color:#fff; font-size:clamp(28px,4vw,44px); line-height:1.1; overflow-wrap:anywhere; }
+.repoHeading span { display:block; margin-top:10px; color:rgba(255,255,255,.62); font-size:14px; line-height:1.6; }
+.repoHeading a { flex:none; padding:10px 14px; border:1px solid rgb(77 240 192 / 35%); border-radius:7px; color:#4df0c0; font-size:12px; font-weight:800; text-decoration:none; }
+.repoHeading a:hover { background:rgb(77 240 192 / 9%); }
+.readme { margin:24px 0 0; overflow:auto; color:#d7dde5; font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.state { margin-top:24px; padding:22px; border:1px solid #20262c; border-radius:9px; background:#080a0d; }
+.state h2 { margin:0 0 8px; color:#4df0c0; font-size:18px; }
+.state p,.empty,.sidebarError { margin:0; color:rgba(255,255,255,.65); font-size:13px; line-height:1.65; }
+.sidebarError { padding:10px 2px; color:#ffbe73; }
+.empty { padding:12px 6px; }
+.loading { width:100%; margin:0; color:#4df0c0; }
+@media (max-width:760px) {
+  .page { padding:82px 14px 18px; }
+  .layout { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); gap:14px; }
+  .sidebar { position:static; height:auto; max-height:30vh; }
+  .repoList { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .repoHeading { flex-direction:column; }
+  .content { min-height:0; padding:20px 16px; }
+}
+@media (max-width:420px) { .repoList { grid-template-columns:1fr; } }

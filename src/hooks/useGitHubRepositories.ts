@@ -22,8 +22,16 @@ export function useGitHubRepositories() {
         setStatus("success");
       })
       .catch((requestError: unknown) => {
-        if (requestError instanceof DOMException && requestError.name === "AbortError") return;
-        setError(requestError instanceof Error ? requestError.message : "Unable to load GitHub repositories.");
+        if (
+          requestError instanceof DOMException &&
+          requestError.name === "AbortError"
+        )
+          return;
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Unable to load GitHub repositories.",
+        );
         setStatus("error");
       });
 

@@ -1,32 +1,32 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import './SplashScreen.css';
+import { useEffect, useState } from "react";
+import "./SplashScreen.css";
 
 const EXIT_DURATION = 850;
 const LOGO_DURATION = 650;
-const WORD = 'SEM BUNLY';
+const WORD = "SEM BUNLY";
 const LOADING_DURATION = 2300;
 
 type SplashStage = "logo" | "name" | "exit";
 
 export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
-  const [stage, setStage] = useState<SplashStage>('logo');
+  const [stage, setStage] = useState<SplashStage>("logo");
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference = () => setReducedMotion(mediaQuery.matches);
 
     updatePreference();
-    mediaQuery.addEventListener('change', updatePreference);
+    mediaQuery.addEventListener("change", updatePreference);
 
-    return () => mediaQuery.removeEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -35,19 +35,20 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
 
   useEffect(() => {
     const timeouts: number[] = [];
-    const schedule = (callback: () => void, delay: number) => timeouts.push(window.setTimeout(callback, delay));
+    const schedule = (callback: () => void, delay: number) =>
+      timeouts.push(window.setTimeout(callback, delay));
 
-    if (reducedMotion && stage !== 'exit') {
-      schedule(() => setStage('exit'), 0);
+    if (reducedMotion && stage !== "exit") {
+      schedule(() => setStage("exit"), 0);
     } else if (reducedMotion) {
       schedule(onFinish, 0);
-    } else if (stage === 'logo') {
-      schedule(() => setStage('name'), LOGO_DURATION);
-    } else if (stage === 'name') {
+    } else if (stage === "logo") {
+      schedule(() => setStage("name"), LOGO_DURATION);
+    } else if (stage === "name") {
       schedule(() => {
-        setStage('exit');
+        setStage("exit");
       }, LOADING_DURATION - LOGO_DURATION);
-    } else if (stage === 'exit') {
+    } else if (stage === "exit") {
       schedule(onFinish, EXIT_DURATION);
     }
 
@@ -63,15 +64,29 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
       aria-live="polite"
     >
       <div className="splash-screen__grain" aria-hidden="true" />
-      <div className="splash-screen__orb splash-screen__orb--one" aria-hidden="true" />
-      <div className="splash-screen__orb splash-screen__orb--two" aria-hidden="true" />
-      <div className={`splash-screen__content splash-screen__content--${stage}`}>
+      <div
+        className="splash-screen__orb splash-screen__orb--one"
+        aria-hidden="true"
+      />
+      <div
+        className="splash-screen__orb splash-screen__orb--two"
+        aria-hidden="true"
+      />
+      <div
+        className={`splash-screen__content splash-screen__content--${stage}`}
+      >
         <p className="splash-screen__wordmark" aria-label="Sem Bunly">
-          {WORD.split('').map((letter, index) => (
+          {WORD.split("").map((letter, index) => (
             <span
-              className={index < 3 ? 'splash-screen__letter--white' : 'splash-screen__letter--mint'}
+              className={
+                index < 3
+                  ? "splash-screen__letter--white"
+                  : "splash-screen__letter--mint"
+              }
               key={`${letter}-${index}`}
-              style={{ "--letter-delay": `${index * 90}ms` } as React.CSSProperties}
+              style={
+                { "--letter-delay": `${index * 90}ms` } as React.CSSProperties
+              }
             >
               {letter}
             </span>

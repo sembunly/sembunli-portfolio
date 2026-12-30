@@ -22,9 +22,10 @@ async function requestJson<T>(
   });
 
   if (!response.ok) {
-    const message = response.status === 403
-      ? "GitHub is temporarily limiting requests. Please try again shortly."
-      : `GitHub returned an error (${response.status}).`;
+    const message =
+      response.status === 403
+        ? "GitHub is temporarily limiting requests. Please try again shortly."
+        : `GitHub returned an error (${response.status}).`;
     throw new Error(message);
   }
 
@@ -43,10 +44,17 @@ interface ContributionResponse {
   total?: { lastYear?: number | string };
 }
 
-interface GitHubProfileResponse { public_repos?: number }
-interface SearchResponse { total_count?: number; items?: GitHubIssue[] }
+interface GitHubProfileResponse {
+  public_repos?: number;
+}
+interface SearchResponse {
+  total_count?: number;
+  items?: GitHubIssue[];
+}
 
-export async function fetchGitHubActivity(signal: AbortSignal): Promise<GitHubActivityData> {
+export async function fetchGitHubActivity(
+  signal: AbortSignal,
+): Promise<GitHubActivityData> {
   const contributionUrl = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`;
   const profileUrl = `https://api.github.com/users/${GITHUB_USERNAME}`;
   const pullRequestsUrl = `https://api.github.com/search/issues?q=author%3A${GITHUB_USERNAME}%20type%3Apr&sort=updated&order=desc&per_page=3`;
@@ -59,7 +67,9 @@ export async function fetchGitHubActivity(signal: AbortSignal): Promise<GitHubAc
     reviewsResult,
     repositoriesResult,
   ] = await Promise.allSettled([
-    requestJson<ContributionResponse>(contributionUrl, signal, { Accept: "application/json" }),
+    requestJson<ContributionResponse>(contributionUrl, signal, {
+      Accept: "application/json",
+    }),
     requestJson<GitHubProfileResponse>(profileUrl, signal),
     requestJson<SearchResponse>(pullRequestsUrl, signal),
     requestJson<SearchResponse>(reviewsUrl, signal),
@@ -78,19 +88,17 @@ export async function fetchGitHubActivity(signal: AbortSignal): Promise<GitHubAc
   }
 
   const totalContributions = Number(contributionData.total?.lastYear);
-  const profile = profileResult.status === "fulfilled"
-    ? profileResult.value
-    : null;
-  const pullRequestData = pullRequestsResult.status === "fulfilled"
-    ? pullRequestsResult.value
-    : null;
-  const reviewData = reviewsResult.status === "fulfilled"
-    ? reviewsResult.value
-    : null;
-  const repositories = repositoriesResult.status === "fulfilled" &&
+  const profile =
+    profileResult.status === "fulfilled" ? profileResult.value : null;
+  const pullRequestData =
+    pullRequestsResult.status === "fulfilled" ? pullRequestsResult.value : null;
+  const reviewData =
+    reviewsResult.status === "fulfilled" ? reviewsResult.value : null;
+  const repositories =
+    repositoriesResult.status === "fulfilled" &&
     Array.isArray(repositoriesResult.value)
-    ? repositoriesResult.value
-    : null;
+      ? repositoriesResult.value
+      : null;
 
   return {
     contributions: contributionData.contributions,
@@ -100,21 +108,30 @@ export async function fetchGitHubActivity(signal: AbortSignal): Promise<GitHubAc
           (total, day) => total + (Number(day.count) || 0),
           0,
         ),
-    publicRepositories: typeof profile?.public_repos === "number" && Number.isFinite(profile.public_repos)
-      ? profile.public_repos
-      : null,
-    pullRequests: typeof pullRequestData?.total_count === "number" && Number.isFinite(pullRequestData.total_count)
-      ? pullRequestData.total_count
-      : null,
-    recentPullRequests: pullRequestsResult.status === "fulfilled" && Array.isArray(pullRequestData?.items)
-      ? pullRequestData.items
-      : null,
-    codeReviews: typeof reviewData?.total_count === "number" && Number.isFinite(reviewData.total_count)
-      ? reviewData.total_count
-      : null,
-    recentReviews: reviewsResult.status === "fulfilled" && Array.isArray(reviewData?.items)
-      ? reviewData.items
-      : null,
+    publicRepositories:
+      typeof profile?.public_repos === "number" &&
+      Number.isFinite(profile.public_repos)
+        ? profile.public_repos
+        : null,
+    pullRequests:
+      typeof pullRequestData?.total_count === "number" &&
+      Number.isFinite(pullRequestData.total_count)
+        ? pullRequestData.total_count
+        : null,
+    recentPullRequests:
+      pullRequestsResult.status === "fulfilled" &&
+      Array.isArray(pullRequestData?.items)
+        ? pullRequestData.items
+        : null,
+    codeReviews:
+      typeof reviewData?.total_count === "number" &&
+      Number.isFinite(reviewData.total_count)
+        ? reviewData.total_count
+        : null,
+    recentReviews:
+      reviewsResult.status === "fulfilled" && Array.isArray(reviewData?.items)
+        ? reviewData.items
+        : null,
     repositories,
   };
 }

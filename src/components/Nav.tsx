@@ -1,11 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { useIsMobile, useScrollDirection, useScrollY } from "../hooks/usePortfolioHooks";
+import Link from "next/link";
+import {
+  useIsMobile,
+  useScrollDirection,
+  useScrollY,
+} from "../hooks/usePortfolioHooks";
 import { NAV_COLORS as COLORS, TYPOGRAPHY } from "../theme/tokens";
 
 export function Nav() {
-  const sections = ["home", "about", "experience", "education", "skills", "projects", "activity", "contact"];
+  const sections = [
+    "home",
+    "about",
+    "experience",
+    "skills",
+  ];
   const desktopSections = sections.filter((section) => section !== "contact");
   const dir = useScrollDirection();
   const isMobile = useIsMobile(1024);
@@ -27,12 +37,12 @@ export function Nav() {
           left: "50%",
           width: isMobile
             ? "calc(100% - 28px)"
-            : "min(980px, calc(100% - 56px))",
+            : "min(1120px, calc(100% - 56px))",
           zIndex: 1000,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: isMobile ? "9px 10px 9px 18px" : "7px 8px 7px 18px",
+          padding: isMobile ? "10px 12px 10px 20px" : "10px 14px 10px 22px",
           border: `1px solid ${scrolled ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.1)"}`,
           borderRadius: 999,
           backdropFilter: "blur(22px)",
@@ -45,7 +55,7 @@ export function Nav() {
       >
         {/* Logo */}
         <a
-          href="#home"
+          href="/#home"
           style={{
             fontFamily: TYPOGRAPHY.body,
             fontSize: 15,
@@ -66,8 +76,8 @@ export function Nav() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 2,
-              padding: "0 8px",
+              gap: 4,
+              padding: "0 10px",
               border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: 999,
               background: "rgba(255,255,255,0.035)",
@@ -76,17 +86,17 @@ export function Nav() {
             {desktopSections.map((s) => (
               <a
                 key={s}
-                href={`#${s}`}
+                href={`/#${s}`}
                 style={{
                   fontFamily: TYPOGRAPHY.body,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 700,
                   letterSpacing: "0.01em",
                   textTransform: "capitalize",
                   color: COLORS.white,
                   textDecoration: "none",
                   transition: "0.25s ease",
-                  padding: "9px 8px",
+                  padding: "11px 12px",
                   borderRadius: 999,
                 }}
                 onMouseEnter={(e) => {
@@ -101,12 +111,25 @@ export function Nav() {
                 {s === "project-demos" ? "Proj Demo" : s}
               </a>
             ))}
+            <Link
+              href="/docs/readme"
+              aria-current="page"
+              style={{
+                color: COLORS.accent,
+                textDecoration: "none",
+                fontSize: 14,
+                fontWeight: 700,
+                padding: "11px 12px",
+              }}
+            >
+              Docs
+            </Link>
           </div>
         )}
 
         {!isMobile && (
           <a
-            href="#contact"
+            href="/#contact"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -131,12 +154,14 @@ export function Nav() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             style={{
-              width: 46,
-              height: 46,
+              width: 50,
+              height: 50,
               borderRadius: "50%",
               border: `1px solid ${COLORS.border}`,
               background: "rgba(255,255,255,0.04)",
@@ -214,7 +239,7 @@ export function Nav() {
           {sections.map((s, i) => (
             <a
               key={s}
-              href={`#${s}`}
+              href={`/#${s}`}
               onClick={() => setMenuOpen(false)}
               style={{
                 color: COLORS.white,
@@ -231,6 +256,22 @@ export function Nav() {
               {s === "project-demos" ? "Proj Demo" : s}
             </a>
           ))}
+          <Link
+            href="/docs/readme"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              color: COLORS.white,
+              textDecoration: "none",
+              fontSize: 28,
+              textTransform: "uppercase",
+              letterSpacing: "0.15em",
+              fontFamily: TYPOGRAPHY.body,
+              opacity: menuOpen ? 1 : 0,
+              transition: "opacity 0.5s ease",
+            }}
+          >
+            Docs
+          </Link>
         </div>
       )}
     </>

@@ -15,18 +15,33 @@ export function DeveloperApiCard() {
       <pre className={styles.code}>
         <code>
           {"{\n"}
-          {"  "}<span className={styles.key}>{'"name"'}</span>: <span className={styles.value}>{'"Sem Bunly"'}</span>,{"\n"}
-          {"  "}<span className={styles.key}>{'"role"'}</span>: <span className={styles.value}>{'"Backend Developer"'}</span>,{"\n"}
-          {"  "}<span className={styles.key}>{'"stack"'}</span>: {"\n"}
+          {"  "}
+          <span className={styles.key}>{'"name"'}</span>:{" "}
+          <span className={styles.value}>{'"Sem Bunly"'}</span>,{"\n"}
+          {"  "}
+          <span className={styles.key}>{'"role"'}</span>:{" "}
+          <span className={styles.value}>{'"Backend Developer"'}</span>,{"\n"}
+          {"  "}
+          <span className={styles.key}>{'"stack"'}</span>: {"\n"}
           {stack.map((item, i) => (
             <Fragment key={item}>
-              {"    "}<span className={styles.stack}>{`"${item}"`}</span>
-              {i < stack.length - 1 ? "," : ""}{"\n"}
+              {"    "}
+              <span className={styles.stack}>{`"${item}"`}</span>
+              {i < stack.length - 1 ? "," : ""}
+              {"\n"}
             </Fragment>
           ))}
           {"  ],\n"}
-          {"  "}<span className={styles.key}>{'"desc"'}</span>: <span className={styles.value}>{'"Build complete apps: API, frontend and DB"'}</span>,{"\n"}
-          {"  "}<span className={styles.key}>{'"student"'}</span>: <span className={styles.boolean}>true</span>{"\n"}
+          {"  "}
+          <span className={styles.key}>{'"desc"'}</span>:{" "}
+          <span className={styles.value}>
+            {'"Build complete apps: API, frontend and DB"'}
+          </span>
+          ,{"\n"}
+          {"  "}
+          <span className={styles.key}>{'"student"'}</span>:{" "}
+          <span className={styles.boolean}>true</span>
+          {"\n"}
           {"}"}
         </code>
       </pre>

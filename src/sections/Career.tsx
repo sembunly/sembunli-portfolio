@@ -7,7 +7,13 @@ import { Reveal } from "../components/portfolio/Animations";
 import { SectionLabel } from "../components/portfolio/Primitives";
 import "../styles/career.css";
 
-function CareerSection({ id, title, label, entries, children }: {
+function CareerSection({
+  id,
+  title,
+  label,
+  entries,
+  children,
+}: {
   id: string;
   title: string;
   label: string;
@@ -15,20 +21,39 @@ function CareerSection({ id, title, label, entries, children }: {
   children?: ReactNode;
 }) {
   return (
-    <section id={id} className="career-section section-padding" aria-labelledby={`${id}-title`}>
+    <section
+      id={id}
+      className="career-section section-padding"
+      aria-labelledby={`${id}-title`}
+    >
       <Reveal>
         <SectionLabel>{label}</SectionLabel>
-        <h2 id={`${id}-title`} className="career-title">{title}</h2>
+        <h2 id={`${id}-title`} className="career-title">
+          {title}
+        </h2>
       </Reveal>
-      <div className={`career-list${id === "experience" ? " career-list-experience" : ""}`}>
+      <div
+        className={`career-list${id === "experience" ? " career-list-experience" : ""}`}
+      >
         {entries.map((entry, index) => (
-          <Reveal key={`${entry.organization}-${entry.title}`} delay={index * 0.08}>
+          <Reveal
+            key={`${entry.organization}-${entry.title}`}
+            delay={index * 0.08}
+          >
             <article className="career-card">
               <div className="career-logo">
                 {entry.logo ? (
-                  <Image src={entry.logo} alt={`${entry.organization} logo`} width={96} height={64} sizes="96px" />
+                  <Image
+                    src={entry.logo}
+                    alt={`${entry.organization} logo`}
+                    width={96}
+                    height={64}
+                    sizes="96px"
+                  />
                 ) : (
-                  <span className="career-logo-fallback" aria-label="School">HSS</span>
+                  <span className="career-logo-fallback" aria-label="School">
+                    HSS
+                  </span>
                 )}
               </div>
               <div className="career-content">
@@ -45,11 +70,19 @@ function CareerSection({ id, title, label, entries, children }: {
                       aria-label={`Visit ${entry.organization} website (opens in a new tab)`}
                       title="Visit website (opens in a new tab)"
                     >
-                      <FiExternalLink size={16} aria-hidden="true" focusable="false" />
+                      <FiExternalLink
+                        size={16}
+                        aria-hidden="true"
+                        focusable="false"
+                      />
                     </a>
                   )}
                 </p>
-                <ul>{entry.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                <ul>
+                  {entry.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
               </div>
             </article>
           </Reveal>
@@ -61,14 +94,29 @@ function CareerSection({ id, title, label, entries, children }: {
 }
 
 export function Experience() {
-  return <CareerSection id="experience" title="Experience" label="Professional journey" entries={experience} />;
+  return (
+    <CareerSection
+      id="experience"
+      title="Experience"
+      label="Professional journey"
+      entries={experience}
+    />
+  );
 }
 
 export function Education() {
   return (
-    <CareerSection id="education" title="Education" label="Learning & foundations" entries={education}>
+    <CareerSection
+      id="education"
+      title="Education"
+      label="Learning & foundations"
+      entries={education}
+    >
       <Reveal>
-        <article className="education-highlight" aria-labelledby="education-class-visit-title">
+        <article
+          className="education-highlight"
+          aria-labelledby="education-class-visit-title"
+        >
           <div className="education-highlight-aside">
             <p className="education-highlight-meta">
               Education
@@ -85,9 +133,14 @@ export function Education() {
           </div>
           <div className="education-highlight-content">
             <h3 id="education-class-visit-title">Class Visit by the Dean</h3>
-            <p className="education-highlight-school">BELTEI International University</p>
+            <p className="education-highlight-school">
+              BELTEI International University
+            </p>
             <ul className="education-highlight-details">
-              <li>A memorable classroom visit by the Dean, engaging with students and discussing academic experiences.</li>
+              <li>
+                A memorable classroom visit by the Dean, engaging with students
+                and discussing academic experiences.
+              </li>
             </ul>
           </div>
         </article>

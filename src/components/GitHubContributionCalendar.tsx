@@ -16,7 +16,8 @@ function buildWeeks(contributions: GitHubContribution[]): CalendarDay[][] {
 }
 
 function getContributionLevel(day: GitHubContribution) {
-  if (Number.isInteger(day.level)) return Math.min(4, Math.max(0, day.level ?? 0));
+  if (Number.isInteger(day.level))
+    return Math.min(4, Math.max(0, day.level ?? 0));
   if (!day.count) return 0;
   if (day.count < 4) return 1;
   if (day.count < 8) return 2;
@@ -24,7 +25,11 @@ function getContributionLevel(day: GitHubContribution) {
   return 4;
 }
 
-export function GitHubContributionCalendar({ contributions }: { contributions: GitHubContribution[] }) {
+export function GitHubContributionCalendar({
+  contributions,
+}: {
+  contributions: GitHubContribution[];
+}) {
   const weeks = buildWeeks(contributions);
   const monthLabels = weeks.flatMap((week, index) => {
     const firstOfMonth = week.find((day) => day?.date.endsWith("-01"));
@@ -52,11 +57,16 @@ export function GitHubContributionCalendar({ contributions }: { contributions: G
         <div className="github-calendar-chart">
           <div
             className="github-calendar-months"
-            style={{ gridTemplateColumns: `repeat(${weeks.length}, var(--calendar-cell))` }}
+            style={{
+              gridTemplateColumns: `repeat(${weeks.length}, var(--calendar-cell))`,
+            }}
             aria-hidden="true"
           >
             {monthLabels.map(({ index, monthName }) => (
-              <span key={`${index}-${monthName}`} style={{ gridColumn: index + 1 }}>
+              <span
+                key={`${index}-${monthName}`}
+                style={{ gridColumn: index + 1 }}
+              >
                 {monthName}
               </span>
             ))}
@@ -65,7 +75,9 @@ export function GitHubContributionCalendar({ contributions }: { contributions: G
             className="github-calendar-grid"
             role="img"
             aria-label="GitHub contribution activity for the last year"
-            style={{ gridTemplateColumns: `repeat(${weeks.length}, var(--calendar-cell))` }}
+            style={{
+              gridTemplateColumns: `repeat(${weeks.length}, var(--calendar-cell))`,
+            }}
           >
             {weeks.flatMap((week, weekIndex) =>
               week.map((day, dayIndex) => (
