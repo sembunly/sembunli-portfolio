@@ -1,7 +1,6 @@
 import { Nav } from "./components/Nav";
 import { Divider, Footer } from "./components/portfolio/Primitives";
 import { Hero } from "./sections/Hero";
-import { Marquee } from "./sections/Marquee";
 import { About } from "./sections/About";
 import { Skills } from "./sections/Skills";
 import { Education, Experience } from "./sections/Career";
@@ -19,7 +18,7 @@ export function Portfolio() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
+        {/* <Marquee /> */}
         <About />
         <Experience />
         <VisualMerchandising />

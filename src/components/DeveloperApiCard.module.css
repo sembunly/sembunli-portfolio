@@ -1,0 +1,63 @@
+.card {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #232936;
+  border-radius: 16px;
+  background: #090c14;
+  color: #8e98aa;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #232936;
+  font-size: 14px;
+}
+
+.method,
+.status,
+.stack {
+  color: #4df0c0;
+}
+
+.code {
+  margin: 0;
+  padding: 24px;
+  overflow-x: auto;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.code code {
+  font-family: inherit;
+}
+
+.key {
+  color: #8e98aa;
+}
+
+.value {
+  color: #fff;
+}
+
+.boolean {
+  color: #ffc979;
+}
+
+@media (max-width: 480px) {
+  .header,
+  .code {
+    padding-inline: 16px;
+  }
+
+  .code {
+    font-size: 13px;
+  }
+}

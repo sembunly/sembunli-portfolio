@@ -3,8 +3,8 @@
 import { createElement, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { socialLinks as profileLinks } from "../data/portfolioData";
+import { DeveloperApiCard } from "../components/DeveloperApiCard";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
-import { HeroPhoto } from "../components/HeroPhoto";
 import styles from "./Hero.module.css";
 
 export function Hero() {
@@ -86,7 +86,7 @@ export function Hero() {
               letterSpacing: "0.01em",
             }}
           >
-            Backend Developer <span style={{ color: COLORS.accent }}>·</span> Software Engineering Student
+            Backend developer and software engineering student, building APIs and the databases behind them.
           </p>
 
           <div
@@ -131,7 +131,7 @@ export function Hero() {
             </a> */}
           </div>
         </div>
-        <HeroPhoto />
+        <DeveloperApiCard />
       </div>
       <div className="hero-socials" aria-label="Social profiles">
         {profileLinks.map(({ label, value, href, Icon }, index) => {

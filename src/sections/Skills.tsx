@@ -10,6 +10,7 @@ export function Skills() {
         <h2 id="skills-title" className={styles.title}>
           <ScrollText text="Skills" />
         </h2>
+        <p className={styles.intro}>What I use to build apps, from database to frontend.</p>
       </Reveal>
       <div className={styles.groups}>
         {skillGroups.map((group, index) => (
@@ -18,18 +19,11 @@ export function Skills() {
       </div>
       <Reveal>
         <div className={styles.supporting}>
-          <div>
-            <h3>Also comfortable with</h3>
-            <p>Microsoft Word, Excel, and PowerPoint; Windows and macOS.</p>
-          </div>
-          <div>
-            <h3>IT support</h3>
-            <p>Hardware and software troubleshooting, basic networking, and system setup.</p>
-          </div>
-          <div>
-            <h3>Strengths</h3>
-            <p>Problem-solving, teamwork, fast learning, and English for IT.</p>
-          </div>
+          <h3>Also learning</h3>
+          <ul className={styles.skillList}>
+            <li className={styles.skill}>Spring Boot</li>
+            <li className={styles.skill}>ASP.NET Core</li>
+          </ul>
         </div>
       </Reveal>
     </section>
@@ -42,10 +36,7 @@ export function SkillGroup({ title, description, categories, delay }: SkillGroup
   return (
     <Reveal delay={delay}>
       <article className={styles.row} aria-labelledby={groupId}>
-        <div className={styles.summary}>
-          <h3 id={groupId}>{title}</h3>
-          <p>{description}</p>
-        </div>
+        <h3 className={styles.groupTitle} id={groupId}>{title}</h3>
         <div className={styles.categories}>
           {categories.map((category) => (
             <div className={styles.category} key={category.title}>
