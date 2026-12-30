@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import Link, { useLinkStatus } from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { DocsRepository } from "../services/githubDocs";
+import { DocsLoadingDialog } from "../../app/docs/readme/DocsLoadingDialog";
 import styles from "../../app/docs/readme/docs.module.css";
 
 export function DocsSidebar({
@@ -50,10 +51,14 @@ export function DocsSidebar({
           <Link
             key={repository.id}
             href={`/docs/readme?repo=${encodeURIComponent(repository.name)}`}
+            prefetch={false}
             aria-current={selected === repository.name ? "page" : undefined}
             className={`${styles.repoLink} ${selected === repository.name ? styles.active : ""}`}
           >
-            <strong>{repository.name}</strong>
+            <strong>
+              {repository.name}
+              <LinkPending />
+            </strong>
             {repository.description && <span>{repository.description}</span>}
           </Link>
         ))}
@@ -62,5 +67,35 @@ export function DocsSidebar({
         )}
       </nav>
     </aside>
+  );
+}
+
+function LinkPending() {
+  const { pending } = useLinkStatus();
+  const [visible, setVisible] = useState(false);
+  const startedAt = useRef(0);
+
+  useEffect(() => {
+    if (pending) {
+      startedAt.current = Date.now();
+      setVisible(true);
+      return;
+    }
+
+    if (!startedAt.current) return;
+
+    const remaining = Math.max(0, 1000 - (Date.now() - startedAt.current));
+    const timeout = window.setTimeout(() => {
+      setVisible(false);
+      startedAt.current = 0;
+    }, remaining);
+
+    return () => window.clearTimeout(timeout);
+  }, [pending]);
+
+  return (
+    visible ? (
+      <DocsLoadingDialog title="Opening project" />
+    ) : null
   );
 }

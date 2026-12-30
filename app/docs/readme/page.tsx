@@ -28,13 +28,14 @@ export default async function DocsPage({ searchParams }: PageProps) {
 
   return (
     <main className={styles.page}>
+      <h1 className={styles.pageTitle}>Project <strong>Repositories</strong></h1>
       <div className={styles.layout}>
         <DocsSidebar repositories={repositories} selected={selected?.name ?? null} error={repositoryError} />
         <article className={styles.content}>
           {!selected && <State title="No repositories found" detail="There are no public, non-fork repositories to display." />}
           {selected && <>
             <div className={styles.repoHeading}>
-              <div><p>Repository README</p><h1>{selected.name}</h1>{selected.description && <span>{selected.description}</span>}</div>
+              <div><p>Repository README</p><h2>{selected.name}</h2>{selected.description && <span>{selected.description}</span>}</div>
               <a href={selected.html_url} target="_blank" rel="noreferrer">View on GitHub</a>
             </div>
             {readme?.kind === "ok" && <div className={styles.readme}><ReactMarkdown remarkPlugins={[remarkGfm]}>{readme.content}</ReactMarkdown></div>}

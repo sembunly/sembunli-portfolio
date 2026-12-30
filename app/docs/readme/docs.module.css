@@ -1,7 +1,9 @@
-.page { width: 100%; height: 100dvh; padding: 100px 24px 20px; overflow: hidden; background: #000; color: #f5f7fa; }
+.page { box-sizing:border-box; display:flex; flex-direction:column; width:100%; height:100dvh; padding:100px 24px 20px; overflow:hidden; background:#000; color:#f5f7fa; }
+.pageTitle { margin:0 0 18px; color:rgba(255,255,255,.62); font-size:clamp(30px,4.5vw,52px); font-weight:500; line-height:1.08; letter-spacing:-.045em; }
+.pageTitle strong { color:#4df0c0; font-weight:800; }
 .header { display:flex; align-items:center; gap:22px; max-width:1400px; margin:0 auto 24px; padding-bottom:18px; border-bottom:1px solid #1a1a1a; color:rgba(255,255,255,.58); font-size:13px; }
 .brand { color:#4df0c0; font-size:15px; font-weight:900; letter-spacing:.1em; text-decoration:none; }
-.layout { display:grid; grid-template-columns:minmax(260px, 20vw) minmax(0,1fr); gap:20px; width:100%; height:calc(100% - 8px); margin:0; }
+.layout { display:grid; grid-template-columns:minmax(260px, 20vw) minmax(0,1fr); gap:20px; width:100%; height:auto; min-height:0; flex:1; margin:0; }
 .sidebar { position:sticky; top:88px; align-self:start; height:calc(100dvh - 108px); overflow:auto; padding:16px; border:1px solid #1a1a1a; border-radius:12px; background:#080808; }
 .searchLabel { display:block; margin-bottom:10px; color:#4df0c0; font-size:13px; font-weight:800; }
 .search { width:100%; padding:11px 12px; border:1px solid #242a31; border-radius:7px; outline:none; background:#050608; color:#fff; font:inherit; font-size:13px; }
@@ -14,7 +16,7 @@
 .content { min-width:0; min-height:0; overflow:auto; padding:clamp(24px, 3vw, 48px); border:1px solid #1a1a1a; border-radius:12px; background:linear-gradient(145deg,#090b0d,#050505); }
 .repoHeading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:24px; border-bottom:1px solid #1a1a1a; }
 .repoHeading p { margin:0 0 8px; color:#4df0c0; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
-.repoHeading h1 { margin:0; color:#fff; font-size:clamp(28px,4vw,44px); line-height:1.1; overflow-wrap:anywhere; }
+.repoHeading h2 { margin:0; color:#fff; font-size:clamp(28px,4vw,44px); line-height:1.1; overflow-wrap:anywhere; }
 .repoHeading span { display:block; margin-top:10px; color:rgba(255,255,255,.62); font-size:14px; line-height:1.6; }
 .repoHeading a { flex:none; padding:10px 14px; border:1px solid rgb(77 240 192 / 35%); border-radius:7px; color:#4df0c0; font-size:12px; font-weight:800; text-decoration:none; }
 .repoHeading a:hover { background:rgb(77 240 192 / 9%); }
@@ -24,13 +26,47 @@
 .state p,.empty,.sidebarError { margin:0; color:rgba(255,255,255,.65); font-size:13px; line-height:1.65; }
 .sidebarError { padding:10px 2px; color:#ffbe73; }
 .empty { padding:12px 6px; }
-.loading { width:100%; margin:0; color:#4df0c0; }
+.loadingOverlay { box-sizing:border-box; position:fixed; inset:0; z-index:1000; width:100vw; height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.68); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+.loadingPopup { display:flex; align-items:center; gap:15px; width:min(360px,100%); padding:21px 23px; border:1px solid rgb(77 240 192 / 24%); border-radius:14px; background:linear-gradient(145deg,#111719,#080a0b); box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 34px rgb(77 240 192 / 8%); color:#fff; animation:popupEnter .2s ease-out both; }
+.loadingSpinner { display:block; flex:none; width:27px; height:27px; border:2px solid rgb(77 240 192 / 20%); border-top-color:#4df0c0; border-right-color:#4df0c0; border-radius:50%; animation:docsSpin .75s linear infinite; }
+.loadingPopupCopy { display:grid; gap:5px; }
+.loadingPopup strong { display:block; color:#f5f7fa; font-size:14px; }
+.loadingPopupCopy span,.loadingPopup > div > span { color:rgba(255,255,255,.58); font-size:12px; }
+.skeletonPanel,.skeletonContent { position:relative; overflow:hidden; }
+.skeleton { display:block; position:relative; overflow:hidden; border-radius:5px; background:#151a1d; }
+.skeleton::after { position:absolute; inset:0; content:""; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(77,240,192,.11),transparent); animation:docsShimmer 1.45s ease-in-out infinite; }
+.skeletonLabel { width:112px; height:14px; margin:2px 0 14px; }
+.skeletonSearch { width:100%; height:39px; }
+.skeletonList { display:grid; gap:5px; margin-top:13px; }
+.skeletonRepo { display:grid; gap:8px; padding:12px 10px; }
+.skeletonRepoTitle { width:56%; height:12px; }
+.skeletonRepoDescription { width:82%; height:8px; opacity:.65; }
+.skeletonHeading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:24px; border-bottom:1px solid #1a1a1a; }
+.skeletonEyebrow { width:126px; height:10px; margin:2px 0 13px; }
+.skeletonTitle { width:min(340px,50vw); height:42px; }
+.skeletonDescription { width:min(420px,60vw); height:11px; margin-top:13px; opacity:.65; }
+.skeletonButton { width:116px; height:36px; border-radius:7px; }
+.skeletonMarkdown { display:grid; gap:14px; margin-top:30px; }
+.skeletonMarkdownTitle { width:34%; height:20px; margin:0 0 5px; }
+.skeletonLine { width:100%; height:9px; opacity:.78; }
+.skeletonLine:nth-of-type(3n) { width:88%; }
+.skeletonLine:nth-of-type(4n) { width:72%; }
+@keyframes popupEnter { from { opacity:0; transform:translateY(7px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes docsShimmer { to { transform:translateX(100%); } }
+@keyframes docsSpin { to { transform:rotate(360deg); } }
 @media (max-width:760px) {
   .page { padding:82px 14px 18px; }
   .layout { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); gap:14px; }
   .sidebar { position:static; height:auto; max-height:30vh; }
   .repoList { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .repoHeading { flex-direction:column; }
+  .skeletonHeading { flex-direction:column; }
+  .skeletonTitle { width:min(340px,72vw); }
+  .skeletonDescription { width:min(420px,72vw); }
   .content { min-height:0; padding:20px 16px; }
 }
 @media (max-width:420px) { .repoList { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) {
+  .skeleton::after,.linkPendingActive::before { animation-duration:2.8s; }
+  .loadingPopup { animation:none; }
+}
