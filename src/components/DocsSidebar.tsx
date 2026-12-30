@@ -59,7 +59,6 @@ export function DocsSidebar({
               {repository.name}
               <LinkPending />
             </strong>
-            {repository.description && <span>{repository.description}</span>}
           </Link>
         ))}
         {!error && filtered.length === 0 && (

@@ -13,7 +13,6 @@ export default function DocsLoading() {
             {Array.from({ length: 7 }, (_, index) => (
               <div className={styles.skeletonRepo} key={index}>
                 <span className={`${styles.skeleton} ${styles.skeletonRepoTitle}`} />
-                <span className={`${styles.skeleton} ${styles.skeletonRepoDescription}`} />
               </div>
             ))}
           </div>
