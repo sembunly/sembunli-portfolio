@@ -1,12 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
-import SplashScreen from "./SplashScreen";
+import { useEffect, type ReactNode } from "react";
 
 export function PortfolioEntry({ children }: { children: ReactNode }) {
-  const [showSplash, setShowSplash] = useState(true);
-  const finishSplash = useCallback(() => setShowSplash(false), []);
-
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
@@ -52,14 +48,5 @@ export function PortfolioEntry({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("load", register);
   }, []);
 
-  return (
-    <>
-      <div
-        className={`portfolio-entry ${showSplash ? "portfolio-entry--loading" : "portfolio-entry--revealed"}`}
-      >
-        {children}
-      </div>
-      {showSplash && <SplashScreen onFinish={finishSplash} />}
-    </>
-  );
+  return children;
 }
