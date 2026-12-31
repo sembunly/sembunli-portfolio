@@ -11,6 +11,6 @@
   --color-white: #ffffff;
   --calendar-cell: 11px;
   --calendar-gap: 4px;
-  --font-body: var(--font-jetbrains-mono), monospace;
-  --font-heading: var(--font-jetbrains-mono), monospace;
+  --font-body: var(--font-nunito), 'Nunito', sans-serif;
+  --font-heading: var(--font-nunito), 'Nunito', sans-serif;
 }

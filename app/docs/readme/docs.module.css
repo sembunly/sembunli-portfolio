@@ -19,7 +19,7 @@
 .repoHeading span { display:block; margin-top:10px; color:rgba(255,255,255,.62); font-size:14px; line-height:1.6; }
 .repoHeading a { flex:none; padding:10px 14px; border:1px solid rgb(77 240 192 / 35%); border-radius:7px; color:#4df0c0; font-size:12px; font-weight:800; text-decoration:none; }
 .repoHeading a:hover { background:rgb(77 240 192 / 9%); }
-.readme { margin:24px 0 0; overflow:auto; color:#d7dde5; font:13px/1.75 var(--font-jetbrains-mono),monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.readme { margin:24px 0 0; overflow:auto; color:#d7dde5; font:14px/1.75 var(--font-body),sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; }
 .state { margin-top:24px; padding:22px; border:1px solid #20262c; border-radius:9px; background:#080a0d; }
 .state h2 { margin:0 0 8px; color:#4df0c0; font-size:18px; }
 .state p,.empty,.sidebarError { margin:0; color:rgba(255,255,255,.65); font-size:13px; line-height:1.65; }

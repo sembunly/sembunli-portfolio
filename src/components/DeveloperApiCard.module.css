@@ -7,7 +7,7 @@
   border-radius: 16px;
   background: #090c14;
   color: #8e98aa;
-  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-family: var(--font-jetbrains-mono), ui-monospace, Consolas, monospace;
 }
 
 .header {
