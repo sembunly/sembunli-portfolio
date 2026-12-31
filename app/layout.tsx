@@ -9,11 +9,13 @@ import "@/src/styles/portfolio.css";
 import "@/src/components/SplashScreen.css";
 import "./globals.css";
 
-const nunito = localFont({
-  src: "../src/font/Nunito/Nunito-VariableFont_wght.ttf",
-  variable: "--font-nunito",
+const jetBrainsMono = localFont({
+  src: [
+    { path: "../src/font/JetBrainsMono/variable/JetBrainsMono[wght].ttf", style: "normal", weight: "100 800" },
+    { path: "../src/font/JetBrainsMono/variable/JetBrainsMono-Italic[wght].ttf", style: "italic", weight: "100 800" },
+  ],
+  variable: "--font-jetbrains-mono",
   display: "swap",
-  weight: "200 1000",
 });
 
 export const metadata: Metadata = {
@@ -91,7 +93,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={nunito.variable}>
+    <html lang="en" className={jetBrainsMono.variable}>
       <body>
         <Nav />
         {children}
