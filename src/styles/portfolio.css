@@ -125,6 +125,11 @@
         @media (prefers-reduced-motion: reduce) { .scroll-text-char { opacity:1 !important; transform:none !important; filter:none !important; transition:none !important; } .github-repo-skeleton span { animation:none; } .github-repo-card { transition:none; } }
         html{scroll-behavior:smooth;}
         body{background:var(--color-bg);color:var(--color-text);overflow-x:hidden;font-family:var(--font-body);}
+        .nav-demo-dropdown { position:relative; }
+        .nav-demo-menu { position:absolute; top:100%; left:0; display:none; min-width:240px; padding-top:10px; }
+        .nav-demo-menu a { display:block; padding:12px 14px; border:1px solid rgba(255,255,255,0.1); border-radius:9px; background:rgba(5,8,22,0.98); color:var(--color-white); font-size:12px; text-decoration:none; white-space:nowrap; box-shadow:0 12px 30px rgba(0,0,0,0.35); }
+        .nav-demo-dropdown:hover .nav-demo-menu, .nav-demo-dropdown:focus-within .nav-demo-menu { display:block; }
+        .nav-demo-menu a:hover, .nav-demo-menu a:focus-visible { border-color:var(--color-accent); color:var(--color-accent); }
         ::-webkit-scrollbar{width:4px;}
         ::-webkit-scrollbar-track{background:var(--color-bg);}
         ::-webkit-scrollbar-thumb{background:var(--color-border);}

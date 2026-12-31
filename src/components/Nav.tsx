@@ -114,6 +114,30 @@ export function Nav() {
                 {s === "project-demos" ? "Proj Demo" : s}
               </a>
             ))}
+            <div className="nav-demo-dropdown">
+              <a
+                // href="https://particles.sembunly.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-haspopup="true"
+                style={{
+                  display: "block",
+                  color: COLORS.white,
+                  textDecoration: "none",
+                  fontSize: compact ? 12 : 14,
+                  fontWeight: 700,
+                  padding: compact ? "7px 10px" : "11px 12px",
+                  borderRadius: 999,
+                }}
+              >
+                Proj Demo
+              </a>
+              <div className="nav-demo-menu">
+                <a href="https://particles.sembunly.site" target="_blank" rel="noopener noreferrer">
+                  particles
+                </a>
+              </div>
+            </div>
             <Link
               href="/docs/readme"
               aria-current="page"
@@ -259,6 +283,38 @@ export function Nav() {
               {s === "project-demos" ? "Proj Demo" : s}
             </a>
           ))}
+          <a
+            href="https://particles.sembunly.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              color: COLORS.white,
+              textDecoration: "none",
+              fontSize: 28,
+              textTransform: "uppercase",
+              letterSpacing: "0.15em",
+              fontFamily: TYPOGRAPHY.body,
+              opacity: menuOpen ? 1 : 0,
+              transition: "opacity 0.5s ease",
+            }}
+          >
+            Particles
+          </a>
+          <a
+            href="https://particles.sembunly.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              color: COLORS.accent,
+              textDecoration: "none",
+              fontSize: 16,
+              fontFamily: TYPOGRAPHY.body,
+            }}
+          >
+            particles
+          </a>
           <Link
             href="/docs/readme"
             onClick={() => setMenuOpen(false)}
