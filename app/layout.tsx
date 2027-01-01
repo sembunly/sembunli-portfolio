@@ -1,12 +1,12 @@
+import { Nav } from "@/src/components/Nav";
+import "@/src/components/SplashScreen.css";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/src/config/site";
+import "@/src/styles/portfolio.css";
+import "@/src/styles/tokens.css";
+import "@/src/styles/typography.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Nav } from "@/src/components/Nav";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/src/config/site";
-import "@/src/styles/tokens.css";
-import "@/src/styles/typography.css";
-import "@/src/styles/portfolio.css";
-import "@/src/components/SplashScreen.css";
 import "./globals.css";
 
 const nunito = localFont({
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
     "Sembunly Developer",
     "Sem Bunly Developer",
     "Sem Bunly Software Developer",
-    "Sem Bunly Backend Developer",
+    "Sem Bunly Software developer",
     "Bunli IT",
     "Sem Bunly Portfolio",
     "Software Developer Cambodia",
-    "Backend Developer Cambodia",
-    "Backend Developer Phnom Penh",
+    "Software developer Cambodia",
+    "Software developer Phnom Penh",
     "Software Engineering Student Cambodia",
     "PHP Developer Cambodia",
     "Java Spring Boot Developer",
@@ -60,13 +60,16 @@ export const metadata: Metadata = {
     siteName: "Sembunly Portfolio",
     title: SITE_TITLE,
     description:
-      "Sembunly is Sem Bunly's Backend Developer portfolio. Explore projects, skills, and GitHub activity.",
-    images: [{ url: "/profile.jpg", alt: "Portrait of Sem Bunly, Backend Developer" }],
+      "Sembunly is Sem Bunly's Software developer portfolio. Explore projects, skills, and GitHub activity.",
+    images: [
+      { url: "/profile.jpg", alt: "Portrait of Sem Bunly, Software developer" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
-    description: "Sembunly is Sem Bunly's Backend Developer portfolio, with projects, technical skills, and GitHub activity.",
+    description:
+      "Sembunly is Sem Bunly's Software developer portfolio, with projects, technical skills, and GitHub activity.",
     images: ["/profile.jpg"],
   },
   robots: {
@@ -89,7 +92,9 @@ export const viewport: Viewport = {
   themeColor: "#049c63",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={nunito.variable}>
       <body>
