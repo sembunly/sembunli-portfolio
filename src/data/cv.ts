@@ -1,5 +1,5 @@
-import paymentProjectImage from "../assets/project/payment.jpg";
 import monitorProjectImage from "../assets/project/monitor-cpp.jpg";
+import paymentProjectImage from "../assets/project/payment.jpg";
 import newsProjectImage from "../assets/project/splash-screen.jpg";
 
 export interface CareerEntry {
@@ -45,7 +45,7 @@ export const education: readonly CareerEntry[] = [
   {
     title: "Bachelor’s Degree in Software Engineering",
     organization: "BELTEI International University",
-    period: "In progress · Year 3, Semester 2",
+    period: "In progress · Year 4, Semester 1",
     logo: "/logos/beltei.webp",
     website: "https://www.beltei.edu.kh/biu",
     details: ["Major: Software Engineering."],

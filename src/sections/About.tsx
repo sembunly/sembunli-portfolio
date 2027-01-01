@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import {
-  Counter,
-  Reveal,
-  ScrollText,
+    Counter,
+    Reveal,
+    ScrollText,
 } from "../components/portfolio/Animations";
+import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 
 export function About() {
   const stats = [
-    { num: "Year 3 · Semester 2", label: "Education", fontSize: 21 },
+    { num: "Year 4 · Semester 1", label: "Education", fontSize: 21 },
     {
       num: "BELTEI University",
       label: "University",
@@ -78,7 +78,7 @@ export function About() {
             maxWidth: 620,
           }}
         >
-          I&apos;m Sem Bunly (Sembunly), a Year 3, Semester 2 Software
+          I&apos;m Sem Bunly (Sembunly), a Year 4, Semester 1 Software
           Engineering student at BELTEI International University and a Backend
           Developer at UDAYA Technology. I build PHP and MySQL applications,
           APIs, and Electronic Medical Record (EMR) systems for public hospitals
