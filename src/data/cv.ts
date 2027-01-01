@@ -22,9 +22,6 @@ export const experience: readonly CareerEntry[] = [
     details: [
       "Develop and maintain Electronic Medical Record (EMR) systems.",
       "Implement new features and enhance existing system functionality.",
-      "Investigate and resolve system issues and software defects.",
-      "Optimize system performance and data processing.",
-      "Support system maintenance and production deployments.",
       "Collaborate with team members to deliver reliable healthcare solutions.",
     ],
   },
