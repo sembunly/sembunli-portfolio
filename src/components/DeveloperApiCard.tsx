@@ -20,7 +20,7 @@ export function DeveloperApiCard() {
           <span className={styles.value}>{'"Sem Bunly"'}</span>,{"\n"}
           {"  "}
           <span className={styles.key}>{'"role"'}</span>:{" "}
-          <span className={styles.value}>{'"Backend Developer"'}</span>,{"\n"}
+          <span className={styles.value}>{'"Software developer"'}</span>,{"\n"}
           {"  "}
           <span className={styles.key}>{'"stack"'}</span>: {"\n"}
           {stack.map((item, i) => (
