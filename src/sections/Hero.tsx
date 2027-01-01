@@ -1,9 +1,9 @@
 "use client";
 
-import { createElement, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { socialLinks as profileLinks } from "../data/portfolioData";
+import { createElement, useEffect, useState } from "react";
 import { DeveloperApiCard } from "../components/DeveloperApiCard";
+import { socialLinks as profileLinks } from "../data/portfolioData";
 import { COLORS, TYPOGRAPHY } from "../theme/tokens";
 import styles from "./Hero.module.css";
 
@@ -85,7 +85,7 @@ export function Hero() {
               letterSpacing: "0.01em",
             }}
           >
-            Backend developer and software engineering student, building APIs
+            Software developer and software engineering student, building APIs
             and the databases behind them.
           </p>
 
