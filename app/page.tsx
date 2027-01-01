@@ -14,16 +14,24 @@ const personJsonLd = {
   url: SITE_URL,
   image: new URL("profile.jpg", SITE_URL).href,
   mainEntityOfPage: { "@id": profilePageId },
-  jobTitle: "Backend Developer",
-  description: "Backend Developer and Software Engineering student based in Phnom Penh, Cambodia.",
+  jobTitle: "Software developer",
+  description:
+    "Software developer and Software Engineering student based in Phnom Penh, Cambodia.",
   email: "mailto:sembunly2005@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Phnom Penh",
     addressCountry: "KH",
   },
-  worksFor: { "@type": "Organization", name: "UDAYA Technology Co., Ltd.", url: "https://www.udaya-tech.com/" },
-  memberOf: { "@type": "CollegeOrUniversity", name: "BELTEI International University" },
+  worksFor: {
+    "@type": "Organization",
+    name: "UDAYA Technology Co., Ltd.",
+    url: "https://www.udaya-tech.com/",
+  },
+  memberOf: {
+    "@type": "CollegeOrUniversity",
+    name: "BELTEI International University",
+  },
   alumniOf: { "@type": "HighSchool", name: "Hun Sen Saang High School" },
   knowsAbout: [
     "Backend development",
@@ -53,7 +61,12 @@ const portfolioJsonLd = {
       "@id": websiteId,
       url: SITE_URL,
       name: "Sembunly",
-      alternateName: ["Sem Bunly", "sembunly", "Sembunly Developer", "Sembunly Portfolio"],
+      alternateName: [
+        "Sem Bunly",
+        "sembunly",
+        "Sembunly Developer",
+        "Sembunly Portfolio",
+      ],
       description: SITE_DESCRIPTION,
       inLanguage: "en",
       publisher: { "@id": personId },
@@ -76,7 +89,9 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(portfolioJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <PortfolioEntry>
         <Portfolio />
