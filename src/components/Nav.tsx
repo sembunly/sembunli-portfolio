@@ -24,6 +24,7 @@ export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const scrolled = scrollY > 60;
+  const compact = scrollY > 48;
   const isHidden = isMobile && dir === "down" && !menuOpen;
 
   return (
@@ -42,7 +43,9 @@ export function Nav() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: isMobile ? "10px 12px 10px 20px" : "10px 14px 10px 22px",
+          padding: compact
+            ? isMobile ? "5px 8px 5px 14px" : "5px 10px 5px 16px"
+            : isMobile ? "10px 12px 10px 20px" : "10px 14px 10px 22px",
           border: `1px solid ${scrolled ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.1)"}`,
           borderRadius: 999,
           backdropFilter: "blur(22px)",
@@ -58,7 +61,7 @@ export function Nav() {
           href="/#home"
           style={{
             fontFamily: TYPOGRAPHY.body,
-            fontSize: 15,
+            fontSize: compact ? 12 : 15,
             fontWeight: 900,
             letterSpacing: "0.11em",
             color: COLORS.accent,
@@ -89,14 +92,14 @@ export function Nav() {
                 href={`/#${s}`}
                 style={{
                   fontFamily: TYPOGRAPHY.body,
-                  fontSize: 14,
+                  fontSize: compact ? 12 : 14,
                   fontWeight: 700,
                   letterSpacing: "0.01em",
                   textTransform: "capitalize",
                   color: COLORS.white,
                   textDecoration: "none",
                   transition: "0.25s ease",
-                  padding: "11px 12px",
+                  padding: compact ? "7px 10px" : "11px 12px",
                   borderRadius: 999,
                 }}
                 onMouseEnter={(e) => {
@@ -111,15 +114,39 @@ export function Nav() {
                 {s === "project-demos" ? "Proj Demo" : s}
               </a>
             ))}
+            <div className="nav-demo-dropdown">
+              <a
+                // href="https://particles.sembunly.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-haspopup="true"
+                style={{
+                  display: "block",
+                  color: COLORS.white,
+                  textDecoration: "none",
+                  fontSize: compact ? 12 : 14,
+                  fontWeight: 700,
+                  padding: compact ? "7px 10px" : "11px 12px",
+                  borderRadius: 999,
+                }}
+              >
+                Proj Demo
+              </a>
+              <div className="nav-demo-menu">
+                <a href="https://particles.sembunly.site" target="_blank" rel="noopener noreferrer">
+                  particles
+                </a>
+              </div>
+            </div>
             <Link
               href="/docs/readme"
               aria-current="page"
               style={{
                 color: COLORS.accent,
                 textDecoration: "none",
-                fontSize: 14,
+                fontSize: compact ? 12 : 14,
                 fontWeight: 700,
-                padding: "11px 12px",
+                padding: compact ? "7px 10px" : "11px 12px",
               }}
             >
               Docs
@@ -134,14 +161,14 @@ export function Nav() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              padding: "10px 16px",
+              padding: compact ? "7px 12px" : "10px 16px",
               borderRadius: 999,
               background: COLORS.accent,
               color: "#03110e",
               textDecoration: "none",
               fontFamily: TYPOGRAPHY.body,
               fontWeight: 900,
-              fontSize: 12,
+              fontSize: compact ? 11 : 12,
               whiteSpace: "nowrap",
             }}
           >
@@ -160,8 +187,8 @@ export function Nav() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             style={{
-              width: 50,
-              height: 50,
+              width: compact ? 42 : 50,
+              height: compact ? 42 : 50,
               borderRadius: "50%",
               border: `1px solid ${COLORS.border}`,
               background: "rgba(255,255,255,0.04)",
@@ -256,6 +283,38 @@ export function Nav() {
               {s === "project-demos" ? "Proj Demo" : s}
             </a>
           ))}
+          <a
+            href="https://particles.sembunly.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              color: COLORS.white,
+              textDecoration: "none",
+              fontSize: 28,
+              textTransform: "uppercase",
+              letterSpacing: "0.15em",
+              fontFamily: TYPOGRAPHY.body,
+              opacity: menuOpen ? 1 : 0,
+              transition: "opacity 0.5s ease",
+            }}
+          >
+            Particles
+          </a>
+          <a
+            href="https://particles.sembunly.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              color: COLORS.accent,
+              textDecoration: "none",
+              fontSize: 16,
+              fontFamily: TYPOGRAPHY.body,
+            }}
+          >
+            particles
+          </a>
           <Link
             href="/docs/readme"
             onClick={() => setMenuOpen(false)}

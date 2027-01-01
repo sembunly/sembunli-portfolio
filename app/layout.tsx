@@ -13,7 +13,13 @@ const nunito = localFont({
   src: "../src/font/Nunito/Nunito-VariableFont_wght.ttf",
   variable: "--font-nunito",
   display: "swap",
-  weight: "200 1000",
+});
+
+const jetBrainsMono = localFont({
+  src: "../src/font/JetBrainsMono/variable/JetBrainsMono[wght].ttf",
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {
@@ -96,7 +102,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={nunito.variable}>
+    <html lang="en" className={`${nunito.variable} ${jetBrainsMono.variable}`}>
       <body>
         <Nav />
         {children}

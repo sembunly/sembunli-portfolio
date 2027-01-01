@@ -82,11 +82,11 @@ export const skillGroups: readonly SkillGroupData[] = [
       {
         title: "Backend",
         items: [
+          ["ASP.NET Core", SiDotnet, "#8b6cef"],
+          ["Spring Boot (Fundamentals)", SiSpringboot, "#6db33f"],
           ["Laravel", SiLaravel, "#ff2d20"],
           ["CakePHP", SiCakephp, "#d33c43"],
-          ["Spring Boot (Fundamentals)", SiSpringboot, "#6db33f"],
           ["Express.js", SiExpress, "#f0f4ff"],
-          ["ASP.NET Core (Fundamentals)", SiDotnet, "#8b6cef"],
         ],
       },
       {
