@@ -64,7 +64,7 @@ export function Footer() {
           letterSpacing: "0.1em",
         }}
       >
-        © 2026 · Software Engineering · BIU · Phnom Penh
+        © 2027 · Software Developer · Phnom Penh
       </div>
     </footer>
   );
